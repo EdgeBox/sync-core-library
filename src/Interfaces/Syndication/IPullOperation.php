@@ -91,7 +91,9 @@ interface IPullOperation
      * deep link to the entity so that other sites can deep link to this content.
      *
      * With a map from {@see IPullOperation::setSiteLanguages}, the language of
-     * the root and of each translation is the one the site stored it in.
+     * the root and of each translation is the one the site stored it in. With
+     * a list from {@see IPullOperation::setHeldTranslations}, the translations
+     * are exactly the ones the site holds.
      *
      * @return array
      */
@@ -117,4 +119,25 @@ interface IPullOperation
      *                                              language codes they were stored in as values
      */
     public function setSiteLanguages(array $site_languages): void;
+
+    /**
+     * Set the translations the site holds of the pulled content besides its
+     * root, so that {@see IPullOperation::getResponseBody} lists exactly these
+     * as the root's translations for every response body built after this
+     * call.
+     *
+     * A held translation the body carries keeps its entry, after the
+     * languages of {@see IPullOperation::setSiteLanguages}. One the body does
+     * not carry, such as a translation added on the site, gets an entry with
+     * the root's identity (remote UUID and unique id, app type, pools, entity
+     * type and Flow) and the given language, name, published state and view
+     * URL, with no property values; without a published state it takes the
+     * root's. A translation the body carries and the list leaves out is left
+     * out of the body. The order of the list is the order of the body. An
+     * entry without a language is ignored. A body without a language, such as
+     * the answer to a deletion, is not changed.
+     *
+     * @param array<int, array{language: string, name: string, published?: null|bool, viewUrl?: null|string}> $held_translations
+     */
+    public function setHeldTranslations(array $held_translations): void;
 }
