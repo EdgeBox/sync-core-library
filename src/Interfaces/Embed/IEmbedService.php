@@ -13,6 +13,7 @@ interface IEmbedService
     public const ENTITY_STATUS = 'entity-status';
     public const OPTIMIZE = 'optimize';
     public const BOX_UPDATE_STATUS = 'box.update-status';
+
     /**
      * @deprecated The screens that moved a site from Sync Core v1 to v2 are
      *   gone. Nothing opens this embed any more, and the frame no longer sends
