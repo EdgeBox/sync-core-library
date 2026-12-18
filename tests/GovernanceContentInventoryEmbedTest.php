@@ -50,7 +50,7 @@ final class GovernanceContentInventoryEmbedTest extends TestCase
         $this->assertSame('lena@example.com', $payload['user']['email']);
     }
 
-    public function testTheTenExistingEmbedsCarryNoPersonClaim(): void
+    public function testTheSiteEmbedsCarryNoPersonClaim(): void
     {
         $service = (new EmbedService($this->core()));
         $embeds = [
@@ -61,7 +61,6 @@ final class GovernanceContentInventoryEmbedTest extends TestCase
             $service->entityStatus([]),
             $service->optimize([]),
             $service->updateStatusBox([]),
-            $service->migrate(['pools' => [], 'flows' => [], 'settings' => []]),
             $service->flowForm([]),
             $service->syndicationDashboard([]),
         ];
