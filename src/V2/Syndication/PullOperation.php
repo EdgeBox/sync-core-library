@@ -29,6 +29,19 @@ class PullOperation implements IPullOperation
     private const BODY_TRANSLATIONS = 'translations';
 
     /**
+     * The keys of the root's identity that an entry for a held translation
+     * carries in the serialized response body.
+     */
+    private const HELD_TRANSLATION_IDENTITY = [
+        'remoteUuid',
+        'remoteUniqueId',
+        'appType',
+        'poolMachineNames',
+        'entityTypeByMachineName',
+        'flowMachineName',
+    ];
+
+    /**
      * @var SyncCore
      */
     protected $core;
@@ -71,6 +84,15 @@ class PullOperation implements IPullOperation
      * @var array<string, string>
      */
     private $siteLanguages = [];
+
+    /**
+     * The translations the site holds of the pulled content besides its root,
+     * or null to report the translations the pull carried. Entries come from
+     * the site and are checked when the body is built.
+     *
+     * @var null|array<int, array<string, mixed>>
+     */
+    private $heldTranslations;
 
     /**
      * PullOperation constructor.
@@ -456,6 +478,10 @@ class PullOperation implements IPullOperation
             $data = $this->applySiteLanguages($data);
         }
 
+        if (null !== $this->heldTranslations) {
+            $data = $this->applyHeldTranslations($data);
+        }
+
         if ($entity_deep_link) {
             $data['viewUrl'] = $entity_deep_link;
         }
@@ -466,6 +492,11 @@ class PullOperation implements IPullOperation
     public function setSiteLanguages(array $site_languages): void
     {
         $this->siteLanguages = $site_languages;
+    }
+
+    public function setHeldTranslations(array $held_translations): void
+    {
+        $this->heldTranslations = array_values($held_translations);
     }
 
     /**
@@ -592,6 +623,76 @@ class PullOperation implements IPullOperation
         }
 
         return $data;
+    }
+
+    /**
+     * List exactly the translations the site holds in the translations of a
+     * serialized response body.
+     *
+     * A held translation the body already carries keeps its entry; one it
+     * does not carry gets an entry with the root's identity and the held
+     * translation's language, name, state and URL, without values. A body
+     * without a language is not the answer about a root and stays as it is.
+     */
+    private function applyHeldTranslations(array $data): array
+    {
+        if (null === $this->entryLanguage($data)) {
+            return $data;
+        }
+
+        $carried = [];
+        foreach ($data[self::BODY_TRANSLATIONS] ?? [] as $translation) {
+            $language = $this->entryLanguage($translation);
+            if (null !== $language && !isset($carried[$language])) {
+                $carried[$language] = $translation;
+            }
+        }
+
+        $translations = [];
+        foreach ($this->heldTranslations as $held) {
+            $language = $held['language'] ?? null;
+            if (!is_string($language) || '' === $language) {
+                continue;
+            }
+            $translations[] = $carried[$language] ?? $this->heldTranslationEntry($data, $held);
+        }
+        $data[self::BODY_TRANSLATIONS] = $translations;
+
+        return $data;
+    }
+
+    /**
+     * The serialized entry for a translation the site holds and the pull did
+     * not carry.
+     *
+     * @param array<string, mixed> $root the serialized root
+     * @param array<string, mixed> $held the held translation
+     *
+     * @return array<string, mixed>
+     */
+    private function heldTranslationEntry(array $root, array $held): array
+    {
+        $entry = [];
+        foreach (self::HELD_TRANSLATION_IDENTITY as $key) {
+            if (isset($root[$key])) {
+                $entry[$key] = $root[$key];
+            }
+        }
+        $entry['name'] = (string) ($held['name'] ?? '');
+        $entry[self::BODY_LANGUAGE] = $held['language'];
+        $published = $held['published'] ?? null;
+        if (is_bool($published)) {
+            $entry['published'] = $published;
+        } elseif (isset($root['published'])) {
+            $entry['published'] = $root['published'];
+        }
+        $entry['isTranslationRoot'] = false;
+        if (isset($held['viewUrl']) && is_string($held['viewUrl'])) {
+            $entry['viewUrl'] = $held['viewUrl'];
+        }
+        $entry['properties'] = [];
+
+        return $entry;
     }
 
     /**
