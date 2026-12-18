@@ -66,7 +66,7 @@ class EmbedService implements IEmbedService
      */
     public function migrate(array $params)
     {
-        return new MigrateEmbed($this->core, $params);
+        return new MigrateEmbed();
     }
 
     public function flowForm(array $params)
