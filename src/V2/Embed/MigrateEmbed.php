@@ -2,29 +2,22 @@
 
 namespace EdgeBox\SyncCore\V2\Embed;
 
-use EdgeBox\SyncCore\Interfaces\Embed\IEmbedService;
+use EdgeBox\SyncCore\Helpers\EmbedResult;
+use EdgeBox\SyncCore\Interfaces\Embed\IEmbedFeature;
 use EdgeBox\SyncCore\V2\SyncCore;
 
-class MigrateEmbed extends RegisterSiteEmbed
+/**
+ * @deprecated The screens that moved a site from Sync Core v1 to v2 are gone.
+ *   This feature renders nothing and loads no frame.
+ */
+class MigrateEmbed implements IEmbedFeature
 {
-    protected $params;
-
     public function __construct(SyncCore $core, array $params)
     {
-        parent::__construct(
-            $core,
-            $params,
-            IEmbedService::MIGRATE
-        );
     }
 
-    protected function getOptions()
+    public function run()
     {
-        return [
-            'site' => parent::getOptions(),
-            'pools' => $this->params['pools'],
-            'flows' => $this->params['flows'],
-            'settings' => $this->params['settings'],
-        ];
+        return new EmbedResult(EmbedResult::TYPE_RENDER, '');
     }
 }

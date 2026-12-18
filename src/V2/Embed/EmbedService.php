@@ -60,6 +60,10 @@ class EmbedService implements IEmbedService
         return new UpdateStatusBoxEmbed($this->core, $params);
     }
 
+    /**
+     * @deprecated The screens that moved a site from Sync Core v1 to v2 are
+     *   gone. The feature returned renders nothing and loads no frame.
+     */
     public function migrate(array $params)
     {
         return new MigrateEmbed($this->core, $params);
