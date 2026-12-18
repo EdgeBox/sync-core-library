@@ -13,6 +13,11 @@ interface IEmbedService
     public const ENTITY_STATUS = 'entity-status';
     public const OPTIMIZE = 'optimize';
     public const BOX_UPDATE_STATUS = 'box.update-status';
+    /**
+     * @deprecated The screens that moved a site from Sync Core v1 to v2 are
+     *   gone. Nothing opens this embed any more, and the frame no longer sends
+     *   the message that pointed at it.
+     */
     public const MIGRATE = 'migrate';
     public const FLOW_FORM = 'flow-form';
     public const SYNDICATION_DASHBOARD = 'syndication-dashboard';
@@ -69,6 +74,9 @@ interface IEmbedService
     public function updateStatusBox(array $params);
 
     /**
+     * @deprecated The screens that moved a site from Sync Core v1 to v2 are
+     *   gone. The feature returned renders nothing and loads no frame.
+     *
      * @return IEmbedFeature
      */
     public function migrate(array $params);

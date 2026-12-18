@@ -243,21 +243,9 @@ abstract class Embed
         else if(message.type==="register-site") {
           window.location.href = "'.$this->core->getApplication()->getEmbedBaseUrl(IEmbedService::REGISTER_SITE).'";
         }
-        else if(message.type==="migrate") {
-          window.location.href = "'.$this->core->getApplication()->getEmbedBaseUrl(IEmbedService::MIGRATE).'";
-        }
-        else if(message.type==="migration-export-pools" || message.type==="migration-export-flows" || message.type==="migration-skip-flows-test" || message.type==="migration-skip-flows-push" || message.type==="migration-skip-flows-pull" || message.type==="migration-switch") {
-          var type = message.type.substr(10);
-          jQuery(`.migration-form #edit-${type} input`).prop("checked", false);
-          if(message.machineNames) {
-            for(var i=0; i<message.machineNames.length; i++) {
-              var machineName = message.machineNames[i];
-              jQuery(`.migration-form #edit-${type} input[value=${machineName}]`).prop("checked", true);
-            }
-          }
-          jQuery(`.migration-form #edit-action input`).prop("checked", false);
-          jQuery(`.migration-form #edit-action input[value=${type}]`).prop("checked", true);
-          jQuery(`.migration-form`).submit();
+        // The screens that moved a site from Sync Core v1 to v2 are gone and
+        // send none of these any more. A frame from before that is ignored.
+        else if(message.type==="migrate" || message.type==="migration-export-pools" || message.type==="migration-export-flows" || message.type==="migration-skip-flows-test" || message.type==="migration-skip-flows-push" || message.type==="migration-skip-flows-pull" || message.type==="migration-switch") {
         }
         else if(message.type==="save-flow") {
           jQuery(`.json-form #edit-json`).val(JSON.stringify(message.data));
