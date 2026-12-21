@@ -59,6 +59,9 @@ class SyndicationService implements ISyndicationService
         return new PullOperation($this->core, $data, $delete);
     }
 
+    /**
+     * @return PushSingle
+     */
     public function pushSingle(string $flow_id, string $type, string $bundle, string $version_id, string $root_language, string $entity_uuid, ?string $entity_id)
     {
         return new PushSingle($this->core, $flow_id, $type, $bundle, $version_id, $root_language, $entity_uuid, $entity_id);

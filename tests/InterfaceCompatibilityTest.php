@@ -9,6 +9,7 @@ use EdgeBox\SyncCore\Interfaces\Governance\IGovernanceService;
 use EdgeBox\SyncCore\Interfaces\Governance\IOptimizeContentRequest;
 use EdgeBox\SyncCore\V2\Governance\GovernanceService;
 use EdgeBox\SyncCore\V2\SyncCore;
+use EdgeBox\SyncCore\V2\Syndication\SyndicationService;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -56,6 +57,7 @@ final class InterfaceCompatibilityTest extends TestCase
             'governance service' => [SyncCore::class, 'getGovernanceService', 'GovernanceService'],
             'embed service' => [SyncCore::class, 'getEmbedService', 'EmbedService'],
             'optimize-content request' => [GovernanceService::class, 'parseOptimizeContentRequest', 'OptimizeContentRequest'],
+            'push single' => [SyndicationService::class, 'pushSingle', 'PushSingle'],
         ];
     }
 

@@ -485,6 +485,47 @@ class PushSingle extends SerializableWithSyncCoreReference implements IPushSingl
         return $this;
     }
 
+    /**
+     * Metadata about the entity that Sync Core may show to anyone who can see
+     * the entity. Replaces what an earlier call set; an empty map sends none.
+     *
+     * @param array<string, string> $metadata
+     *
+     * @return $this
+     *
+     * @throws \InvalidArgumentException when a value is not a string
+     */
+    public function setPublicMetadata(array $metadata)
+    {
+        $map = self::metadataMap($metadata);
+        if (null !== $map || null !== $this->dto->getPublicMetadata()) {
+            $this->dto->setPublicMetadata($map);
+        }
+
+        return $this;
+    }
+
+    /**
+     * Metadata about the entity that Sync Core exports only where a project link
+     * is configured to export private information. Replaces what an earlier
+     * call set; an empty map sends none.
+     *
+     * @param array<string, string> $metadata
+     *
+     * @return $this
+     *
+     * @throws \InvalidArgumentException when a value is not a string
+     */
+    public function setPrivateMetadata(array $metadata)
+    {
+        $map = self::metadataMap($metadata);
+        if (null !== $map || null !== $this->dto->getPrivateMetadata()) {
+            $this->dto->setPrivateMetadata($map);
+        }
+
+        return $this;
+    }
+
     public function getProperty(string $name, $language = null)
     {
         $dto = $language ? $this->getTranslation($language) : $this->dto;
@@ -645,5 +686,31 @@ class PushSingle extends SerializableWithSyncCoreReference implements IPushSingl
         $this->dto->setTranslations(array_values($this->translations));
 
         return $translation;
+    }
+
+    /**
+     * The map is sent as an object rather than an array, so that a map whose
+     * keys PHP turned into consecutive integers is still a JSON object. An
+     * empty map is no map.
+     *
+     * @param array<array-key, mixed> $metadata
+     *
+     * @throws \InvalidArgumentException when a value is not a string
+     */
+    protected static function metadataMap(array $metadata): ?\stdClass
+    {
+        if (!$metadata) {
+            return null;
+        }
+
+        $map = new \stdClass();
+        foreach ($metadata as $key => $value) {
+            if (!is_string($value)) {
+                throw new \InvalidArgumentException("The metadata value for \"{$key}\" must be a string, ".get_debug_type($value).' given.');
+            }
+            $map->{(string) $key} = $value;
+        }
+
+        return $map;
     }
 }
