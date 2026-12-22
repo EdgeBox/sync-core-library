@@ -61,6 +61,7 @@ class GovernanceContentItemChecksResponse implements ModelInterface, \ArrayAcces
      */
     protected static $openAPITypes = [
         'items' => '\EdgeBox\SyncCore\V2\Raw\Model\GovernanceContentItemCheckResponse[]',
+        'criticalFailingCount' => 'float',
         'terms' => '\EdgeBox\SyncCore\V2\Raw\Model\GovernanceStatsFacetBucketResponse[]',
     ];
 
@@ -75,6 +76,7 @@ class GovernanceContentItemChecksResponse implements ModelInterface, \ArrayAcces
      */
     protected static $openAPIFormats = [
         'items' => null,
+        'criticalFailingCount' => null,
         'terms' => null,
     ];
 
@@ -85,6 +87,7 @@ class GovernanceContentItemChecksResponse implements ModelInterface, \ArrayAcces
      */
     protected static array $openAPINullables = [
         'items' => false,
+        'criticalFailingCount' => true,
         'terms' => true,
     ];
 
@@ -103,6 +106,7 @@ class GovernanceContentItemChecksResponse implements ModelInterface, \ArrayAcces
      */
     protected static $attributeMap = [
         'items' => 'items',
+        'criticalFailingCount' => 'criticalFailingCount',
         'terms' => 'terms',
     ];
 
@@ -113,6 +117,7 @@ class GovernanceContentItemChecksResponse implements ModelInterface, \ArrayAcces
      */
     protected static $setters = [
         'items' => 'setItems',
+        'criticalFailingCount' => 'setCriticalFailingCount',
         'terms' => 'setTerms',
     ];
 
@@ -123,6 +128,7 @@ class GovernanceContentItemChecksResponse implements ModelInterface, \ArrayAcces
      */
     protected static $getters = [
         'items' => 'getItems',
+        'criticalFailingCount' => 'getCriticalFailingCount',
         'terms' => 'getTerms',
     ];
 
@@ -142,6 +148,7 @@ class GovernanceContentItemChecksResponse implements ModelInterface, \ArrayAcces
     public function __construct(?array $data = null)
     {
         $this->setIfExists('items', $data ?? [], null);
+        $this->setIfExists('criticalFailingCount', $data ?? [], null);
         $this->setIfExists('terms', $data ?? [], null);
     }
 
@@ -285,6 +292,40 @@ class GovernanceContentItemChecksResponse implements ModelInterface, \ArrayAcces
             throw new \InvalidArgumentException('non-nullable items cannot be null');
         }
         $this->container['items'] = $items;
+
+        return $this;
+    }
+
+    /**
+     * Gets criticalFailingCount.
+     *
+     * @return null|float
+     */
+    public function getCriticalFailingCount()
+    {
+        return $this->container['criticalFailingCount'];
+    }
+
+    /**
+     * Sets criticalFailingCount.
+     *
+     * @param null|float $criticalFailingCount criticalFailingCount
+     *
+     * @return self
+     */
+    public function setCriticalFailingCount($criticalFailingCount)
+    {
+        if (is_null($criticalFailingCount)) {
+            array_push($this->openAPINullablesSetToNull, 'criticalFailingCount');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('criticalFailingCount', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['criticalFailingCount'] = $criticalFailingCount;
 
         return $this;
     }

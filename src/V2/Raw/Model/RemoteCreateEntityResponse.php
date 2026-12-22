@@ -62,6 +62,7 @@ class RemoteCreateEntityResponse implements ModelInterface, \ArrayAccess, \JsonS
     protected static $openAPITypes = [
         'viewUrl' => 'string',
         'remoteUuid' => 'string',
+        'language' => 'string',
         'updateCount' => 'float',
         'ignoreCount' => 'float',
         'translations' => '\EdgeBox\SyncCore\V2\Raw\Model\RemoteCreateEntityResponseTranslation[]',
@@ -79,6 +80,7 @@ class RemoteCreateEntityResponse implements ModelInterface, \ArrayAccess, \JsonS
     protected static $openAPIFormats = [
         'viewUrl' => null,
         'remoteUuid' => null,
+        'language' => null,
         'updateCount' => null,
         'ignoreCount' => null,
         'translations' => null,
@@ -92,6 +94,7 @@ class RemoteCreateEntityResponse implements ModelInterface, \ArrayAccess, \JsonS
     protected static array $openAPINullables = [
         'viewUrl' => false,
         'remoteUuid' => true,
+        'language' => true,
         'updateCount' => true,
         'ignoreCount' => true,
         'translations' => true,
@@ -113,6 +116,7 @@ class RemoteCreateEntityResponse implements ModelInterface, \ArrayAccess, \JsonS
     protected static $attributeMap = [
         'viewUrl' => 'viewUrl',
         'remoteUuid' => 'remoteUuid',
+        'language' => 'language',
         'updateCount' => 'updateCount',
         'ignoreCount' => 'ignoreCount',
         'translations' => 'translations',
@@ -126,6 +130,7 @@ class RemoteCreateEntityResponse implements ModelInterface, \ArrayAccess, \JsonS
     protected static $setters = [
         'viewUrl' => 'setViewUrl',
         'remoteUuid' => 'setRemoteUuid',
+        'language' => 'setLanguage',
         'updateCount' => 'setUpdateCount',
         'ignoreCount' => 'setIgnoreCount',
         'translations' => 'setTranslations',
@@ -139,6 +144,7 @@ class RemoteCreateEntityResponse implements ModelInterface, \ArrayAccess, \JsonS
     protected static $getters = [
         'viewUrl' => 'getViewUrl',
         'remoteUuid' => 'getRemoteUuid',
+        'language' => 'getLanguage',
         'updateCount' => 'getUpdateCount',
         'ignoreCount' => 'getIgnoreCount',
         'translations' => 'getTranslations',
@@ -161,6 +167,7 @@ class RemoteCreateEntityResponse implements ModelInterface, \ArrayAccess, \JsonS
     {
         $this->setIfExists('viewUrl', $data ?? [], null);
         $this->setIfExists('remoteUuid', $data ?? [], null);
+        $this->setIfExists('language', $data ?? [], null);
         $this->setIfExists('updateCount', $data ?? [], null);
         $this->setIfExists('ignoreCount', $data ?? [], null);
         $this->setIfExists('translations', $data ?? [], null);
@@ -340,6 +347,40 @@ class RemoteCreateEntityResponse implements ModelInterface, \ArrayAccess, \JsonS
             }
         }
         $this->container['remoteUuid'] = $remoteUuid;
+
+        return $this;
+    }
+
+    /**
+     * Gets language.
+     *
+     * @return null|string
+     */
+    public function getLanguage()
+    {
+        return $this->container['language'];
+    }
+
+    /**
+     * Sets language.
+     *
+     * @param null|string $language language
+     *
+     * @return self
+     */
+    public function setLanguage($language)
+    {
+        if (is_null($language)) {
+            array_push($this->openAPINullablesSetToNull, 'language');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('language', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['language'] = $language;
 
         return $this;
     }

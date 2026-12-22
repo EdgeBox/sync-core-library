@@ -68,6 +68,10 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
         'description' => 'string',
         'translatable' => 'bool',
         'properties' => '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityTypeProperty[]',
+        'jsonSchema' => 'mixed',
+        'openApi' => 'RemoteEntityTypeOpenApiDefinition',
+        'authoritativeDefinition' => 'RemoteEntityTypeDefinitionFormat',
+        'sourcePointer' => 'string',
     ];
 
     /**
@@ -88,6 +92,10 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
         'description' => null,
         'translatable' => null,
         'properties' => null,
+        'jsonSchema' => null,
+        'openApi' => null,
+        'authoritativeDefinition' => null,
+        'sourcePointer' => null,
     ];
 
     /**
@@ -103,7 +111,11 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
         'versionId' => false,
         'description' => true,
         'translatable' => true,
-        'properties' => false,
+        'properties' => true,
+        'jsonSchema' => true,
+        'openApi' => true,
+        'authoritativeDefinition' => true,
+        'sourcePointer' => true,
     ];
 
     /**
@@ -128,6 +140,10 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
         'description' => 'description',
         'translatable' => 'translatable',
         'properties' => 'properties',
+        'jsonSchema' => 'jsonSchema',
+        'openApi' => 'openApi',
+        'authoritativeDefinition' => 'authoritativeDefinition',
+        'sourcePointer' => 'sourcePointer',
     ];
 
     /**
@@ -144,6 +160,10 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
         'description' => 'setDescription',
         'translatable' => 'setTranslatable',
         'properties' => 'setProperties',
+        'jsonSchema' => 'setJsonSchema',
+        'openApi' => 'setOpenApi',
+        'authoritativeDefinition' => 'setAuthoritativeDefinition',
+        'sourcePointer' => 'setSourcePointer',
     ];
 
     /**
@@ -160,6 +180,10 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
         'description' => 'getDescription',
         'translatable' => 'getTranslatable',
         'properties' => 'getProperties',
+        'jsonSchema' => 'getJsonSchema',
+        'openApi' => 'getOpenApi',
+        'authoritativeDefinition' => 'getAuthoritativeDefinition',
+        'sourcePointer' => 'getSourcePointer',
     ];
 
     /**
@@ -185,6 +209,10 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('translatable', $data ?? [], null);
         $this->setIfExists('properties', $data ?? [], null);
+        $this->setIfExists('jsonSchema', $data ?? [], null);
+        $this->setIfExists('openApi', $data ?? [], null);
+        $this->setIfExists('authoritativeDefinition', $data ?? [], null);
+        $this->setIfExists('sourcePointer', $data ?? [], null);
     }
 
     /**
@@ -300,9 +328,6 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
         }
         if (null === $this->container['versionId']) {
             $invalidProperties[] = "'versionId' can't be null";
-        }
-        if (null === $this->container['properties']) {
-            $invalidProperties[] = "'properties' can't be null";
         }
 
         return $invalidProperties;
@@ -525,7 +550,7 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
     /**
      * Gets properties.
      *
-     * @return RemoteEntityTypeProperty[]
+     * @return null|RemoteEntityTypeProperty[]
      */
     public function getProperties()
     {
@@ -535,16 +560,159 @@ class CreateRemoteEntityTypeVersionDto implements ModelInterface, \ArrayAccess, 
     /**
      * Sets properties.
      *
-     * @param RemoteEntityTypeProperty[] $properties properties
+     * @param null|RemoteEntityTypeProperty[] $properties properties
      *
      * @return self
      */
     public function setProperties($properties)
     {
         if (is_null($properties)) {
-            throw new \InvalidArgumentException('non-nullable properties cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'properties');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('properties', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['properties'] = $properties;
+
+        return $this;
+    }
+
+    /**
+     * Gets jsonSchema.
+     *
+     * @return null|mixed
+     */
+    public function getJsonSchema()
+    {
+        return $this->container['jsonSchema'];
+    }
+
+    /**
+     * Sets jsonSchema.
+     *
+     * @param null|mixed $jsonSchema jsonSchema
+     *
+     * @return self
+     */
+    public function setJsonSchema($jsonSchema)
+    {
+        if (is_null($jsonSchema)) {
+            array_push($this->openAPINullablesSetToNull, 'jsonSchema');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('jsonSchema', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['jsonSchema'] = $jsonSchema;
+
+        return $this;
+    }
+
+    /**
+     * Gets openApi.
+     *
+     * @return null|RemoteEntityTypeOpenApiDefinition
+     */
+    public function getOpenApi()
+    {
+        return $this->container['openApi'];
+    }
+
+    /**
+     * Sets openApi.
+     *
+     * @param null|RemoteEntityTypeOpenApiDefinition $openApi openApi
+     *
+     * @return self
+     */
+    public function setOpenApi($openApi)
+    {
+        if (is_null($openApi)) {
+            array_push($this->openAPINullablesSetToNull, 'openApi');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('openApi', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['openApi'] = $openApi;
+
+        return $this;
+    }
+
+    /**
+     * Gets authoritativeDefinition.
+     *
+     * @return null|RemoteEntityTypeDefinitionFormat
+     */
+    public function getAuthoritativeDefinition()
+    {
+        return $this->container['authoritativeDefinition'];
+    }
+
+    /**
+     * Sets authoritativeDefinition.
+     *
+     * @param null|RemoteEntityTypeDefinitionFormat $authoritativeDefinition authoritativeDefinition
+     *
+     * @return self
+     */
+    public function setAuthoritativeDefinition($authoritativeDefinition)
+    {
+        if (is_null($authoritativeDefinition)) {
+            array_push($this->openAPINullablesSetToNull, 'authoritativeDefinition');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('authoritativeDefinition', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['authoritativeDefinition'] = $authoritativeDefinition;
+
+        return $this;
+    }
+
+    /**
+     * Gets sourcePointer.
+     *
+     * @return null|string
+     */
+    public function getSourcePointer()
+    {
+        return $this->container['sourcePointer'];
+    }
+
+    /**
+     * Sets sourcePointer.
+     *
+     * @param null|string $sourcePointer sourcePointer
+     *
+     * @return self
+     */
+    public function setSourcePointer($sourcePointer)
+    {
+        if (is_null($sourcePointer)) {
+            array_push($this->openAPINullablesSetToNull, 'sourcePointer');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sourcePointer', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['sourcePointer'] = $sourcePointer;
 
         return $this;
     }

@@ -46,6 +46,10 @@ class ContentCrawlBlockReason
      */
     public const BOT_PROTECTION = 'bot-protection';
 
+    public const NOT_FOUND = 'not-found';
+
+    public const GONE = 'gone';
+
     /**
      * Gets allowable values of the enum.
      *
@@ -55,6 +59,8 @@ class ContentCrawlBlockReason
     {
         return [
             self::BOT_PROTECTION,
+            self::NOT_FOUND,
+            self::GONE,
         ];
     }
 }

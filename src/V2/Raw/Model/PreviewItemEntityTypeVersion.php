@@ -68,9 +68,14 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
         'description' => 'string',
         'translatable' => 'bool',
         'properties' => '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityTypeProperty[]',
+        'jsonSchema' => 'mixed',
+        'openApi' => 'RemoteEntityTypeOpenApiDefinition',
+        'authoritativeDefinition' => 'RemoteEntityTypeDefinitionFormat',
+        'sourcePointer' => 'string',
         'customer' => '\EdgeBox\SyncCore\V2\Raw\Model\RuntimeRemoteEntityDependencyWithDependenciesEntity',
         'entityType' => '\EdgeBox\SyncCore\V2\Raw\Model\RuntimeRemoteEntityDependencyWithDependenciesEntity',
         'project' => '\EdgeBox\SyncCore\V2\Raw\Model\RuntimeRemoteEntityDependencyWithDependenciesEntity',
+        'sourceFile' => 'DynamicReference',
         'id' => 'string',
         'createdAt' => 'float',
         'updatedAt' => 'float',
@@ -95,9 +100,14 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
         'description' => null,
         'translatable' => null,
         'properties' => null,
+        'jsonSchema' => null,
+        'openApi' => null,
+        'authoritativeDefinition' => null,
+        'sourcePointer' => null,
         'customer' => null,
         'entityType' => null,
         'project' => null,
+        'sourceFile' => null,
         'id' => null,
         'createdAt' => null,
         'updatedAt' => null,
@@ -117,10 +127,15 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
         'versionId' => false,
         'description' => true,
         'translatable' => true,
-        'properties' => false,
+        'properties' => true,
+        'jsonSchema' => true,
+        'openApi' => true,
+        'authoritativeDefinition' => true,
+        'sourcePointer' => true,
         'customer' => false,
         'entityType' => false,
         'project' => false,
+        'sourceFile' => true,
         'id' => false,
         'createdAt' => false,
         'updatedAt' => false,
@@ -149,9 +164,14 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
         'description' => 'description',
         'translatable' => 'translatable',
         'properties' => 'properties',
+        'jsonSchema' => 'jsonSchema',
+        'openApi' => 'openApi',
+        'authoritativeDefinition' => 'authoritativeDefinition',
+        'sourcePointer' => 'sourcePointer',
         'customer' => 'customer',
         'entityType' => 'entityType',
         'project' => 'project',
+        'sourceFile' => 'sourceFile',
         'id' => 'id',
         'createdAt' => 'createdAt',
         'updatedAt' => 'updatedAt',
@@ -172,9 +192,14 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
         'description' => 'setDescription',
         'translatable' => 'setTranslatable',
         'properties' => 'setProperties',
+        'jsonSchema' => 'setJsonSchema',
+        'openApi' => 'setOpenApi',
+        'authoritativeDefinition' => 'setAuthoritativeDefinition',
+        'sourcePointer' => 'setSourcePointer',
         'customer' => 'setCustomer',
         'entityType' => 'setEntityType',
         'project' => 'setProject',
+        'sourceFile' => 'setSourceFile',
         'id' => 'setId',
         'createdAt' => 'setCreatedAt',
         'updatedAt' => 'setUpdatedAt',
@@ -195,9 +220,14 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
         'description' => 'getDescription',
         'translatable' => 'getTranslatable',
         'properties' => 'getProperties',
+        'jsonSchema' => 'getJsonSchema',
+        'openApi' => 'getOpenApi',
+        'authoritativeDefinition' => 'getAuthoritativeDefinition',
+        'sourcePointer' => 'getSourcePointer',
         'customer' => 'getCustomer',
         'entityType' => 'getEntityType',
         'project' => 'getProject',
+        'sourceFile' => 'getSourceFile',
         'id' => 'getId',
         'createdAt' => 'getCreatedAt',
         'updatedAt' => 'getUpdatedAt',
@@ -227,9 +257,14 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('translatable', $data ?? [], null);
         $this->setIfExists('properties', $data ?? [], null);
+        $this->setIfExists('jsonSchema', $data ?? [], null);
+        $this->setIfExists('openApi', $data ?? [], null);
+        $this->setIfExists('authoritativeDefinition', $data ?? [], null);
+        $this->setIfExists('sourcePointer', $data ?? [], null);
         $this->setIfExists('customer', $data ?? [], null);
         $this->setIfExists('entityType', $data ?? [], null);
         $this->setIfExists('project', $data ?? [], null);
+        $this->setIfExists('sourceFile', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('createdAt', $data ?? [], null);
         $this->setIfExists('updatedAt', $data ?? [], null);
@@ -349,9 +384,6 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
         }
         if (null === $this->container['versionId']) {
             $invalidProperties[] = "'versionId' can't be null";
-        }
-        if (null === $this->container['properties']) {
-            $invalidProperties[] = "'properties' can't be null";
         }
         if (null === $this->container['customer']) {
             $invalidProperties[] = "'customer' can't be null";
@@ -592,7 +624,7 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
     /**
      * Gets properties.
      *
-     * @return RemoteEntityTypeProperty[]
+     * @return null|RemoteEntityTypeProperty[]
      */
     public function getProperties()
     {
@@ -602,16 +634,159 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
     /**
      * Sets properties.
      *
-     * @param RemoteEntityTypeProperty[] $properties properties
+     * @param null|RemoteEntityTypeProperty[] $properties properties
      *
      * @return self
      */
     public function setProperties($properties)
     {
         if (is_null($properties)) {
-            throw new \InvalidArgumentException('non-nullable properties cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'properties');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('properties', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['properties'] = $properties;
+
+        return $this;
+    }
+
+    /**
+     * Gets jsonSchema.
+     *
+     * @return null|mixed
+     */
+    public function getJsonSchema()
+    {
+        return $this->container['jsonSchema'];
+    }
+
+    /**
+     * Sets jsonSchema.
+     *
+     * @param null|mixed $jsonSchema jsonSchema
+     *
+     * @return self
+     */
+    public function setJsonSchema($jsonSchema)
+    {
+        if (is_null($jsonSchema)) {
+            array_push($this->openAPINullablesSetToNull, 'jsonSchema');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('jsonSchema', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['jsonSchema'] = $jsonSchema;
+
+        return $this;
+    }
+
+    /**
+     * Gets openApi.
+     *
+     * @return null|RemoteEntityTypeOpenApiDefinition
+     */
+    public function getOpenApi()
+    {
+        return $this->container['openApi'];
+    }
+
+    /**
+     * Sets openApi.
+     *
+     * @param null|RemoteEntityTypeOpenApiDefinition $openApi openApi
+     *
+     * @return self
+     */
+    public function setOpenApi($openApi)
+    {
+        if (is_null($openApi)) {
+            array_push($this->openAPINullablesSetToNull, 'openApi');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('openApi', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['openApi'] = $openApi;
+
+        return $this;
+    }
+
+    /**
+     * Gets authoritativeDefinition.
+     *
+     * @return null|RemoteEntityTypeDefinitionFormat
+     */
+    public function getAuthoritativeDefinition()
+    {
+        return $this->container['authoritativeDefinition'];
+    }
+
+    /**
+     * Sets authoritativeDefinition.
+     *
+     * @param null|RemoteEntityTypeDefinitionFormat $authoritativeDefinition authoritativeDefinition
+     *
+     * @return self
+     */
+    public function setAuthoritativeDefinition($authoritativeDefinition)
+    {
+        if (is_null($authoritativeDefinition)) {
+            array_push($this->openAPINullablesSetToNull, 'authoritativeDefinition');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('authoritativeDefinition', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['authoritativeDefinition'] = $authoritativeDefinition;
+
+        return $this;
+    }
+
+    /**
+     * Gets sourcePointer.
+     *
+     * @return null|string
+     */
+    public function getSourcePointer()
+    {
+        return $this->container['sourcePointer'];
+    }
+
+    /**
+     * Sets sourcePointer.
+     *
+     * @param null|string $sourcePointer sourcePointer
+     *
+     * @return self
+     */
+    public function setSourcePointer($sourcePointer)
+    {
+        if (is_null($sourcePointer)) {
+            array_push($this->openAPINullablesSetToNull, 'sourcePointer');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sourcePointer', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['sourcePointer'] = $sourcePointer;
 
         return $this;
     }
@@ -693,6 +868,40 @@ class PreviewItemEntityTypeVersion implements ModelInterface, \ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable project cannot be null');
         }
         $this->container['project'] = $project;
+
+        return $this;
+    }
+
+    /**
+     * Gets sourceFile.
+     *
+     * @return null|DynamicReference
+     */
+    public function getSourceFile()
+    {
+        return $this->container['sourceFile'];
+    }
+
+    /**
+     * Sets sourceFile.
+     *
+     * @param null|DynamicReference $sourceFile sourceFile
+     *
+     * @return self
+     */
+    public function setSourceFile($sourceFile)
+    {
+        if (is_null($sourceFile)) {
+            array_push($this->openAPINullablesSetToNull, 'sourceFile');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sourceFile', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['sourceFile'] = $sourceFile;
 
         return $this;
     }

@@ -70,6 +70,7 @@ class SiteSelfDtoProject implements ModelInterface, \ArrayAccess, \JsonSerializa
         'name' => 'string',
         'languages' => '\EdgeBox\SyncCore\V2\Raw\Model\LanguageDefinition[]',
         'defaultLanguageCode' => 'string',
+        'allowedSiteBaseUrlPatterns' => 'object',
         'contentCloudSettings' => 'ProjectContentCloudSettings',
         'transientEntities' => 'bool',
         'transientEntityTypes' => 'bool',
@@ -109,6 +110,7 @@ class SiteSelfDtoProject implements ModelInterface, \ArrayAccess, \JsonSerializa
         'name' => null,
         'languages' => null,
         'defaultLanguageCode' => null,
+        'allowedSiteBaseUrlPatterns' => null,
         'contentCloudSettings' => null,
         'transientEntities' => null,
         'transientEntityTypes' => null,
@@ -144,6 +146,7 @@ class SiteSelfDtoProject implements ModelInterface, \ArrayAccess, \JsonSerializa
         'name' => false,
         'languages' => true,
         'defaultLanguageCode' => true,
+        'allowedSiteBaseUrlPatterns' => true,
         'contentCloudSettings' => true,
         'transientEntities' => true,
         'transientEntityTypes' => true,
@@ -187,6 +190,7 @@ class SiteSelfDtoProject implements ModelInterface, \ArrayAccess, \JsonSerializa
         'name' => 'name',
         'languages' => 'languages',
         'defaultLanguageCode' => 'defaultLanguageCode',
+        'allowedSiteBaseUrlPatterns' => 'allowedSiteBaseUrlPatterns',
         'contentCloudSettings' => 'contentCloudSettings',
         'transientEntities' => 'transientEntities',
         'transientEntityTypes' => 'transientEntityTypes',
@@ -222,6 +226,7 @@ class SiteSelfDtoProject implements ModelInterface, \ArrayAccess, \JsonSerializa
         'name' => 'setName',
         'languages' => 'setLanguages',
         'defaultLanguageCode' => 'setDefaultLanguageCode',
+        'allowedSiteBaseUrlPatterns' => 'setAllowedSiteBaseUrlPatterns',
         'contentCloudSettings' => 'setContentCloudSettings',
         'transientEntities' => 'setTransientEntities',
         'transientEntityTypes' => 'setTransientEntityTypes',
@@ -257,6 +262,7 @@ class SiteSelfDtoProject implements ModelInterface, \ArrayAccess, \JsonSerializa
         'name' => 'getName',
         'languages' => 'getLanguages',
         'defaultLanguageCode' => 'getDefaultLanguageCode',
+        'allowedSiteBaseUrlPatterns' => 'getAllowedSiteBaseUrlPatterns',
         'contentCloudSettings' => 'getContentCloudSettings',
         'transientEntities' => 'getTransientEntities',
         'transientEntityTypes' => 'getTransientEntityTypes',
@@ -301,6 +307,7 @@ class SiteSelfDtoProject implements ModelInterface, \ArrayAccess, \JsonSerializa
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('languages', $data ?? [], null);
         $this->setIfExists('defaultLanguageCode', $data ?? [], null);
+        $this->setIfExists('allowedSiteBaseUrlPatterns', $data ?? [], null);
         $this->setIfExists('contentCloudSettings', $data ?? [], null);
         $this->setIfExists('transientEntities', $data ?? [], null);
         $this->setIfExists('transientEntityTypes', $data ?? [], null);
@@ -766,6 +773,40 @@ class SiteSelfDtoProject implements ModelInterface, \ArrayAccess, \JsonSerializa
             }
         }
         $this->container['defaultLanguageCode'] = $defaultLanguageCode;
+
+        return $this;
+    }
+
+    /**
+     * Gets allowedSiteBaseUrlPatterns.
+     *
+     * @return null|object
+     */
+    public function getAllowedSiteBaseUrlPatterns()
+    {
+        return $this->container['allowedSiteBaseUrlPatterns'];
+    }
+
+    /**
+     * Sets allowedSiteBaseUrlPatterns.
+     *
+     * @param null|object $allowedSiteBaseUrlPatterns allowedSiteBaseUrlPatterns
+     *
+     * @return self
+     */
+    public function setAllowedSiteBaseUrlPatterns($allowedSiteBaseUrlPatterns)
+    {
+        if (is_null($allowedSiteBaseUrlPatterns)) {
+            array_push($this->openAPINullablesSetToNull, 'allowedSiteBaseUrlPatterns');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('allowedSiteBaseUrlPatterns', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['allowedSiteBaseUrlPatterns'] = $allowedSiteBaseUrlPatterns;
 
         return $this;
     }

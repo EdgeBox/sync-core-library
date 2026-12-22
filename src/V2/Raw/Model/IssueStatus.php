@@ -52,6 +52,8 @@ class IssueStatus
 
     public const _700_FALSE_POSITIVE = '700-false-positive';
 
+    public const _800_NO_LONGER_APPLICABLE = '800-no-longer-applicable';
+
     /**
      * Gets allowable values of the enum.
      *
@@ -64,6 +66,7 @@ class IssueStatus
             self::_500_FIXED,
             self::_600_IGNORED,
             self::_700_FALSE_POSITIVE,
+            self::_800_NO_LONGER_APPLICABLE,
         ];
     }
 }

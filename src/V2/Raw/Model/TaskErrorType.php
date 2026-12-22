@@ -64,6 +64,8 @@ class TaskErrorType
 
     public const AWAITING_EXTERNAL_JOB = 'awaiting-external-job';
 
+    public const INACTIVE_FLOW = 'inactive-flow';
+
     /**
      * Gets allowable values of the enum.
      *
@@ -82,6 +84,7 @@ class TaskErrorType
             self::SITE_MUST_POLL,
             self::SITE_FAILED_TO_POLL,
             self::AWAITING_EXTERNAL_JOB,
+            self::INACTIVE_FLOW,
         ];
     }
 }

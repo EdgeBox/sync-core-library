@@ -60,6 +60,20 @@ class StartAnswerExportDto implements ModelInterface, \ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $openAPITypes = [
+        'promptPurposeTermKey' => 'string',
+        'localeKey' => 'string[]',
+        'recommendedTermKey' => 'string[]',
+        'recommendedFacetKey' => 'string[]',
+        'noWinner' => 'bool',
+        'mentionedFacetKey' => 'string[]',
+        'notMentionedFacetKey' => 'string[]',
+        'aspectTermKey' => 'string',
+        'untrackedCoSubjectNorm' => 'string',
+        'citedHost' => 'string',
+        'citedDomain' => 'string',
+        'citedTermKey' => 'string',
+        'mentionedTermKey' => 'string[]',
+        'taxonomyTerms' => 'string[]',
         'from' => 'float',
         'to' => 'float',
         'engines' => 'string[]',
@@ -80,6 +94,20 @@ class StartAnswerExportDto implements ModelInterface, \ArrayAccess, \JsonSeriali
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'promptPurposeTermKey' => null,
+        'localeKey' => null,
+        'recommendedTermKey' => null,
+        'recommendedFacetKey' => null,
+        'noWinner' => null,
+        'mentionedFacetKey' => null,
+        'notMentionedFacetKey' => null,
+        'aspectTermKey' => null,
+        'untrackedCoSubjectNorm' => null,
+        'citedHost' => null,
+        'citedDomain' => null,
+        'citedTermKey' => null,
+        'mentionedTermKey' => null,
+        'taxonomyTerms' => null,
         'from' => null,
         'to' => null,
         'engines' => null,
@@ -96,6 +124,20 @@ class StartAnswerExportDto implements ModelInterface, \ArrayAccess, \JsonSeriali
      * @var bool[]
      */
     protected static array $openAPINullables = [
+        'promptPurposeTermKey' => true,
+        'localeKey' => true,
+        'recommendedTermKey' => true,
+        'recommendedFacetKey' => true,
+        'noWinner' => true,
+        'mentionedFacetKey' => true,
+        'notMentionedFacetKey' => true,
+        'aspectTermKey' => true,
+        'untrackedCoSubjectNorm' => true,
+        'citedHost' => true,
+        'citedDomain' => true,
+        'citedTermKey' => true,
+        'mentionedTermKey' => true,
+        'taxonomyTerms' => true,
         'from' => true,
         'to' => true,
         'engines' => true,
@@ -120,6 +162,20 @@ class StartAnswerExportDto implements ModelInterface, \ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $attributeMap = [
+        'promptPurposeTermKey' => 'promptPurposeTermKey',
+        'localeKey' => 'localeKey',
+        'recommendedTermKey' => 'recommendedTermKey',
+        'recommendedFacetKey' => 'recommendedFacetKey',
+        'noWinner' => 'noWinner',
+        'mentionedFacetKey' => 'mentionedFacetKey',
+        'notMentionedFacetKey' => 'notMentionedFacetKey',
+        'aspectTermKey' => 'aspectTermKey',
+        'untrackedCoSubjectNorm' => 'untrackedCoSubjectNorm',
+        'citedHost' => 'citedHost',
+        'citedDomain' => 'citedDomain',
+        'citedTermKey' => 'citedTermKey',
+        'mentionedTermKey' => 'mentionedTermKey',
+        'taxonomyTerms' => 'taxonomyTerms',
         'from' => 'from',
         'to' => 'to',
         'engines' => 'engines',
@@ -136,6 +192,20 @@ class StartAnswerExportDto implements ModelInterface, \ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $setters = [
+        'promptPurposeTermKey' => 'setPromptPurposeTermKey',
+        'localeKey' => 'setLocaleKey',
+        'recommendedTermKey' => 'setRecommendedTermKey',
+        'recommendedFacetKey' => 'setRecommendedFacetKey',
+        'noWinner' => 'setNoWinner',
+        'mentionedFacetKey' => 'setMentionedFacetKey',
+        'notMentionedFacetKey' => 'setNotMentionedFacetKey',
+        'aspectTermKey' => 'setAspectTermKey',
+        'untrackedCoSubjectNorm' => 'setUntrackedCoSubjectNorm',
+        'citedHost' => 'setCitedHost',
+        'citedDomain' => 'setCitedDomain',
+        'citedTermKey' => 'setCitedTermKey',
+        'mentionedTermKey' => 'setMentionedTermKey',
+        'taxonomyTerms' => 'setTaxonomyTerms',
         'from' => 'setFrom',
         'to' => 'setTo',
         'engines' => 'setEngines',
@@ -152,6 +222,20 @@ class StartAnswerExportDto implements ModelInterface, \ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $getters = [
+        'promptPurposeTermKey' => 'getPromptPurposeTermKey',
+        'localeKey' => 'getLocaleKey',
+        'recommendedTermKey' => 'getRecommendedTermKey',
+        'recommendedFacetKey' => 'getRecommendedFacetKey',
+        'noWinner' => 'getNoWinner',
+        'mentionedFacetKey' => 'getMentionedFacetKey',
+        'notMentionedFacetKey' => 'getNotMentionedFacetKey',
+        'aspectTermKey' => 'getAspectTermKey',
+        'untrackedCoSubjectNorm' => 'getUntrackedCoSubjectNorm',
+        'citedHost' => 'getCitedHost',
+        'citedDomain' => 'getCitedDomain',
+        'citedTermKey' => 'getCitedTermKey',
+        'mentionedTermKey' => 'getMentionedTermKey',
+        'taxonomyTerms' => 'getTaxonomyTerms',
         'from' => 'getFrom',
         'to' => 'getTo',
         'engines' => 'getEngines',
@@ -177,6 +261,20 @@ class StartAnswerExportDto implements ModelInterface, \ArrayAccess, \JsonSeriali
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('promptPurposeTermKey', $data ?? [], null);
+        $this->setIfExists('localeKey', $data ?? [], null);
+        $this->setIfExists('recommendedTermKey', $data ?? [], null);
+        $this->setIfExists('recommendedFacetKey', $data ?? [], null);
+        $this->setIfExists('noWinner', $data ?? [], null);
+        $this->setIfExists('mentionedFacetKey', $data ?? [], null);
+        $this->setIfExists('notMentionedFacetKey', $data ?? [], null);
+        $this->setIfExists('aspectTermKey', $data ?? [], null);
+        $this->setIfExists('untrackedCoSubjectNorm', $data ?? [], null);
+        $this->setIfExists('citedHost', $data ?? [], null);
+        $this->setIfExists('citedDomain', $data ?? [], null);
+        $this->setIfExists('citedTermKey', $data ?? [], null);
+        $this->setIfExists('mentionedTermKey', $data ?? [], null);
+        $this->setIfExists('taxonomyTerms', $data ?? [], null);
         $this->setIfExists('from', $data ?? [], null);
         $this->setIfExists('to', $data ?? [], null);
         $this->setIfExists('engines', $data ?? [], null);
@@ -296,6 +394,482 @@ class StartAnswerExportDto implements ModelInterface, \ArrayAccess, \JsonSeriali
     public function valid()
     {
         return 0 === count($this->listInvalidProperties());
+    }
+
+    /**
+     * Gets promptPurposeTermKey.
+     *
+     * @return null|string
+     */
+    public function getPromptPurposeTermKey()
+    {
+        return $this->container['promptPurposeTermKey'];
+    }
+
+    /**
+     * Sets promptPurposeTermKey.
+     *
+     * @param null|string $promptPurposeTermKey promptPurposeTermKey
+     *
+     * @return self
+     */
+    public function setPromptPurposeTermKey($promptPurposeTermKey)
+    {
+        if (is_null($promptPurposeTermKey)) {
+            array_push($this->openAPINullablesSetToNull, 'promptPurposeTermKey');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('promptPurposeTermKey', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['promptPurposeTermKey'] = $promptPurposeTermKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets localeKey.
+     *
+     * @return null|string[]
+     */
+    public function getLocaleKey()
+    {
+        return $this->container['localeKey'];
+    }
+
+    /**
+     * Sets localeKey.
+     *
+     * @param null|string[] $localeKey localeKey
+     *
+     * @return self
+     */
+    public function setLocaleKey($localeKey)
+    {
+        if (is_null($localeKey)) {
+            array_push($this->openAPINullablesSetToNull, 'localeKey');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('localeKey', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['localeKey'] = $localeKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets recommendedTermKey.
+     *
+     * @return null|string[]
+     */
+    public function getRecommendedTermKey()
+    {
+        return $this->container['recommendedTermKey'];
+    }
+
+    /**
+     * Sets recommendedTermKey.
+     *
+     * @param null|string[] $recommendedTermKey recommendedTermKey
+     *
+     * @return self
+     */
+    public function setRecommendedTermKey($recommendedTermKey)
+    {
+        if (is_null($recommendedTermKey)) {
+            array_push($this->openAPINullablesSetToNull, 'recommendedTermKey');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('recommendedTermKey', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['recommendedTermKey'] = $recommendedTermKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets recommendedFacetKey.
+     *
+     * @return null|string[]
+     */
+    public function getRecommendedFacetKey()
+    {
+        return $this->container['recommendedFacetKey'];
+    }
+
+    /**
+     * Sets recommendedFacetKey.
+     *
+     * @param null|string[] $recommendedFacetKey recommendedFacetKey
+     *
+     * @return self
+     */
+    public function setRecommendedFacetKey($recommendedFacetKey)
+    {
+        if (is_null($recommendedFacetKey)) {
+            array_push($this->openAPINullablesSetToNull, 'recommendedFacetKey');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('recommendedFacetKey', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['recommendedFacetKey'] = $recommendedFacetKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets noWinner.
+     *
+     * @return null|bool
+     */
+    public function getNoWinner()
+    {
+        return $this->container['noWinner'];
+    }
+
+    /**
+     * Sets noWinner.
+     *
+     * @param null|bool $noWinner noWinner
+     *
+     * @return self
+     */
+    public function setNoWinner($noWinner)
+    {
+        if (is_null($noWinner)) {
+            array_push($this->openAPINullablesSetToNull, 'noWinner');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('noWinner', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['noWinner'] = $noWinner;
+
+        return $this;
+    }
+
+    /**
+     * Gets mentionedFacetKey.
+     *
+     * @return null|string[]
+     */
+    public function getMentionedFacetKey()
+    {
+        return $this->container['mentionedFacetKey'];
+    }
+
+    /**
+     * Sets mentionedFacetKey.
+     *
+     * @param null|string[] $mentionedFacetKey mentionedFacetKey
+     *
+     * @return self
+     */
+    public function setMentionedFacetKey($mentionedFacetKey)
+    {
+        if (is_null($mentionedFacetKey)) {
+            array_push($this->openAPINullablesSetToNull, 'mentionedFacetKey');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('mentionedFacetKey', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['mentionedFacetKey'] = $mentionedFacetKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets notMentionedFacetKey.
+     *
+     * @return null|string[]
+     */
+    public function getNotMentionedFacetKey()
+    {
+        return $this->container['notMentionedFacetKey'];
+    }
+
+    /**
+     * Sets notMentionedFacetKey.
+     *
+     * @param null|string[] $notMentionedFacetKey notMentionedFacetKey
+     *
+     * @return self
+     */
+    public function setNotMentionedFacetKey($notMentionedFacetKey)
+    {
+        if (is_null($notMentionedFacetKey)) {
+            array_push($this->openAPINullablesSetToNull, 'notMentionedFacetKey');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('notMentionedFacetKey', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['notMentionedFacetKey'] = $notMentionedFacetKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets aspectTermKey.
+     *
+     * @return null|string
+     */
+    public function getAspectTermKey()
+    {
+        return $this->container['aspectTermKey'];
+    }
+
+    /**
+     * Sets aspectTermKey.
+     *
+     * @param null|string $aspectTermKey aspectTermKey
+     *
+     * @return self
+     */
+    public function setAspectTermKey($aspectTermKey)
+    {
+        if (is_null($aspectTermKey)) {
+            array_push($this->openAPINullablesSetToNull, 'aspectTermKey');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('aspectTermKey', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['aspectTermKey'] = $aspectTermKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets untrackedCoSubjectNorm.
+     *
+     * @return null|string
+     */
+    public function getUntrackedCoSubjectNorm()
+    {
+        return $this->container['untrackedCoSubjectNorm'];
+    }
+
+    /**
+     * Sets untrackedCoSubjectNorm.
+     *
+     * @param null|string $untrackedCoSubjectNorm untrackedCoSubjectNorm
+     *
+     * @return self
+     */
+    public function setUntrackedCoSubjectNorm($untrackedCoSubjectNorm)
+    {
+        if (is_null($untrackedCoSubjectNorm)) {
+            array_push($this->openAPINullablesSetToNull, 'untrackedCoSubjectNorm');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('untrackedCoSubjectNorm', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['untrackedCoSubjectNorm'] = $untrackedCoSubjectNorm;
+
+        return $this;
+    }
+
+    /**
+     * Gets citedHost.
+     *
+     * @return null|string
+     */
+    public function getCitedHost()
+    {
+        return $this->container['citedHost'];
+    }
+
+    /**
+     * Sets citedHost.
+     *
+     * @param null|string $citedHost citedHost
+     *
+     * @return self
+     */
+    public function setCitedHost($citedHost)
+    {
+        if (is_null($citedHost)) {
+            array_push($this->openAPINullablesSetToNull, 'citedHost');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('citedHost', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['citedHost'] = $citedHost;
+
+        return $this;
+    }
+
+    /**
+     * Gets citedDomain.
+     *
+     * @return null|string
+     */
+    public function getCitedDomain()
+    {
+        return $this->container['citedDomain'];
+    }
+
+    /**
+     * Sets citedDomain.
+     *
+     * @param null|string $citedDomain citedDomain
+     *
+     * @return self
+     */
+    public function setCitedDomain($citedDomain)
+    {
+        if (is_null($citedDomain)) {
+            array_push($this->openAPINullablesSetToNull, 'citedDomain');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('citedDomain', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['citedDomain'] = $citedDomain;
+
+        return $this;
+    }
+
+    /**
+     * Gets citedTermKey.
+     *
+     * @return null|string
+     */
+    public function getCitedTermKey()
+    {
+        return $this->container['citedTermKey'];
+    }
+
+    /**
+     * Sets citedTermKey.
+     *
+     * @param null|string $citedTermKey citedTermKey
+     *
+     * @return self
+     */
+    public function setCitedTermKey($citedTermKey)
+    {
+        if (is_null($citedTermKey)) {
+            array_push($this->openAPINullablesSetToNull, 'citedTermKey');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('citedTermKey', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['citedTermKey'] = $citedTermKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets mentionedTermKey.
+     *
+     * @return null|string[]
+     */
+    public function getMentionedTermKey()
+    {
+        return $this->container['mentionedTermKey'];
+    }
+
+    /**
+     * Sets mentionedTermKey.
+     *
+     * @param null|string[] $mentionedTermKey mentionedTermKey
+     *
+     * @return self
+     */
+    public function setMentionedTermKey($mentionedTermKey)
+    {
+        if (is_null($mentionedTermKey)) {
+            array_push($this->openAPINullablesSetToNull, 'mentionedTermKey');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('mentionedTermKey', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['mentionedTermKey'] = $mentionedTermKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets taxonomyTerms.
+     *
+     * @return null|string[]
+     */
+    public function getTaxonomyTerms()
+    {
+        return $this->container['taxonomyTerms'];
+    }
+
+    /**
+     * Sets taxonomyTerms.
+     *
+     * @param null|string[] $taxonomyTerms taxonomyTerms
+     *
+     * @return self
+     */
+    public function setTaxonomyTerms($taxonomyTerms)
+    {
+        if (is_null($taxonomyTerms)) {
+            array_push($this->openAPINullablesSetToNull, 'taxonomyTerms');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('taxonomyTerms', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['taxonomyTerms'] = $taxonomyTerms;
+
+        return $this;
     }
 
     /**

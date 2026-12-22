@@ -43,7 +43,7 @@ use EdgeBox\SyncCore\V2\Raw\Model\BulkMonitoringPromptTermAssociationDto;
 use EdgeBox\SyncCore\V2\Raw\Model\BulkMonitoringPromptTermAssociationResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptCoverageRequestDto;
 use EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmDto;
-use EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmErrorDto;
+use EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmRejectionDto;
 use EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmResultDto;
 use EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationDto;
 use EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationRequestDto;
@@ -82,6 +82,7 @@ use EdgeBox\SyncCore\V2\Raw\Model\CreateTaxonomyDto;
 use EdgeBox\SyncCore\V2\Raw\Model\CreateTaxonomyTermDto;
 use EdgeBox\SyncCore\V2\Raw\Model\CreateWebhookDto;
 use EdgeBox\SyncCore\V2\Raw\Model\CustomerEntity;
+use EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityRevisionDto;
 use EdgeBox\SyncCore\V2\Raw\Model\DetectTermColorResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\EntityTypeVersionUsage;
@@ -107,6 +108,8 @@ use EdgeBox\SyncCore\V2\Raw\Model\GovernanceContentItemMonthlyHistoryBucketRespo
 use EdgeBox\SyncCore\V2\Raw\Model\GovernanceContentItemTotalResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\GovernanceContentItemWeeklyHistoryBucketResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\GovernanceEntityDomainsResponse;
+use EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsCombinedRequest;
+use EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsCombinedResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsDailyHistoryBucketResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsMatrixResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsMonthlyHistoryBucketResponse;
@@ -128,6 +131,7 @@ use EdgeBox\SyncCore\V2\Raw\Model\MonitoringPromptEntity;
 use EdgeBox\SyncCore\V2\Raw\Model\MonitoringPromptRunEntity;
 use EdgeBox\SyncCore\V2\Raw\Model\MonitoringPromptUpdateFlagsDto;
 use EdgeBox\SyncCore\V2\Raw\Model\MostRecentContractRevisions;
+use EdgeBox\SyncCore\V2\Raw\Model\OnboardingAnalysisStatusDto;
 use EdgeBox\SyncCore\V2\Raw\Model\OnboardingContentItemTermsExtractionResultDto;
 use EdgeBox\SyncCore\V2\Raw\Model\OnboardingHtmlDomResultDto;
 use EdgeBox\SyncCore\V2\Raw\Model\OnboardingMainPageDataExtractionDto;
@@ -136,6 +140,7 @@ use EdgeBox\SyncCore\V2\Raw\Model\OnboardingMarkdownResultDto;
 use EdgeBox\SyncCore\V2\Raw\Model\OnboardingReducedTermsResultDto;
 use EdgeBox\SyncCore\V2\Raw\Model\OnboardingSelectedPagesResultDto;
 use EdgeBox\SyncCore\V2\Raw\Model\OnboardingSystemPageResultDto;
+use EdgeBox\SyncCore\V2\Raw\Model\OnboardingTagCategoryRecommendationsDto;
 use EdgeBox\SyncCore\V2\Raw\Model\PagedAiModelListResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\PagedAiPromptExecutionListResponse;
 use EdgeBox\SyncCore\V2\Raw\Model\PagedAiPromptTemplateListResponse;
@@ -176,6 +181,7 @@ use EdgeBox\SyncCore\V2\Raw\Model\ProjectLinkEntity;
 use EdgeBox\SyncCore\V2\Raw\Model\PullDashboardConfiguration;
 use EdgeBox\SyncCore\V2\Raw\Model\RegisterNewSiteDto;
 use EdgeBox\SyncCore\V2\Raw\Model\RegisterSiteDto;
+use EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites;
 use EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityCloneEntity;
 use EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityRevisionEntity;
 use EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityRevisionEntityPushResult;
@@ -436,6 +442,9 @@ class DefaultApi
         'fileControllerDownload' => [
             'application/json',
         ],
+        'fileControllerExecutionLog' => [
+            'application/json',
+        ],
         'fileControllerFileUploaded' => [
             'application/json',
         ],
@@ -488,6 +497,9 @@ class DefaultApi
             'application/json',
         ],
         'governanceContentItemStatsControllerWeeklyHistory' => [
+            'application/json',
+        ],
+        'governancePromptMonitoringStatsControllerCombined' => [
             'application/json',
         ],
         'governancePromptMonitoringStatsControllerDailyHistory' => [
@@ -637,6 +649,9 @@ class DefaultApi
         'monitoringPromptRunControllerStartAnswerExport' => [
             'application/json',
         ],
+        'onboardingUtilityControllerGetAnalysisStatus' => [
+            'application/json',
+        ],
         'onboardingUtilityControllerGetContentItemTerms' => [
             'application/json',
         ],
@@ -656,6 +671,9 @@ class DefaultApi
             'application/json',
         ],
         'onboardingUtilityControllerGetReducedTerms' => [
+            'application/json',
+        ],
+        'onboardingUtilityControllerGetTagCategoryRecommendations' => [
             'application/json',
         ],
         'onboardingUtilityControllerSubmitSelectedPages' => [
@@ -718,6 +736,12 @@ class DefaultApi
         'remoteEntityRevisionControllerDelete' => [
             'application/json',
         ],
+        'remoteEntityRevisionControllerGetAffectedSites' => [
+            'application/json',
+        ],
+        'remoteEntityRevisionControllerGetAffectedSitesForSite' => [
+            'application/json',
+        ],
         'remoteEntityRevisionControllerGetTranslationLanguages' => [
             'application/json',
         ],
@@ -725,6 +749,12 @@ class DefaultApi
             'application/json',
         ],
         'remoteEntityRevisionControllerList' => [
+            'application/json',
+        ],
+        'remoteEntityRevisionControllerRemove' => [
+            'application/json',
+        ],
+        'remoteEntityRevisionControllerRemoveForSite' => [
             'application/json',
         ],
         'remoteEntityRevisionControllerSerialize' => [
@@ -812,6 +842,9 @@ class DefaultApi
             'application/json',
         ],
         'siteControllerUpdateConfig' => [
+            'application/json',
+        ],
+        'syndicatedContentControllerList' => [
             'application/json',
         ],
         'syndicationControllerCreate' => [
@@ -20936,6 +20969,286 @@ class DefaultApi
     }
 
     /**
+     * Operation fileControllerExecutionLog.
+     *
+     * @param  string $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fileControllerExecutionLog'] to see the possible values for this operation
+     *
+     * @return SuccessResponse
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function fileControllerExecutionLog($id, string $contentType = self::contentTypes['fileControllerExecutionLog'][0])
+    {
+        [$response] = $this->fileControllerExecutionLogWithHttpInfo($id, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation fileControllerExecutionLogWithHttpInfo.
+     *
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fileControllerExecutionLog'] to see the possible values for this operation
+     *
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\SuccessResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function fileControllerExecutionLogWithHttpInfo($id, string $contentType = self::contentTypes['fileControllerExecutionLog'][0])
+    {
+        $request = $this->fileControllerExecutionLogRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\SuccessResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\SuccessResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\SuccessResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+            }
+
+            $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\SuccessResponse';
+            if ('\SplFileObject' === $returnType) {
+                $content = $response->getBody(); // stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ('string' !== $returnType) {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders(),
+            ];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\EdgeBox\SyncCore\V2\Raw\Model\SuccessResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    break;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation fileControllerExecutionLogAsync.
+     *
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fileControllerExecutionLog'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function fileControllerExecutionLogAsync($id, string $contentType = self::contentTypes['fileControllerExecutionLog'][0])
+    {
+        return $this->fileControllerExecutionLogAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            )
+        ;
+    }
+
+    /**
+     * Operation fileControllerExecutionLogAsyncWithHttpInfo.
+     *
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fileControllerExecutionLog'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function fileControllerExecutionLogAsyncWithHttpInfo($id, string $contentType = self::contentTypes['fileControllerExecutionLog'][0])
+    {
+        $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\SuccessResponse';
+        $request = $this->fileControllerExecutionLogRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ('\SplFileObject' === $returnType) {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('string' !== $returnType) {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            )
+        ;
+    }
+
+    /**
+     * Create request for operation 'fileControllerExecutionLog'.
+     *
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fileControllerExecutionLog'] to see the possible values for this operation
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function fileControllerExecutionLogRequest($id, string $contentType = self::contentTypes['fileControllerExecutionLog'][0])
+    {
+        // verify the required parameter 'id' is set
+        if (null === $id || (is_array($id) && 0 === count($id))) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling fileControllerExecutionLog'
+            );
+        }
+
+        $resourcePath = '/sync-core/file/{id}/execution-log';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // path params
+        if (null !== $id) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem,
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = ObjectSerializer::guzzleJsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'GET',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation fileControllerFileUploaded.
      *
      * @param  string $id id (required)
@@ -27217,6 +27530,556 @@ class DefaultApi
     }
 
     /**
+     * Operation governancePromptMonitoringStatsControllerCombined.
+     *
+     * @param  GovernancePromptMonitoringStatsCombinedRequest $governancePromptMonitoringStatsCombinedRequest governancePromptMonitoringStatsCombinedRequest (required)
+     * @param  string $purposeTermKey purposeTermKey (optional)
+     * @param  string $promptKey promptKey (optional)
+     * @param  string $engineKey engineKey (optional)
+     * @param  string $localeKey localeKey (optional)
+     * @param  string $country country (optional)
+     * @param  string $taxonomyTerms taxonomyTerms (optional)
+     * @param  string $facetTaxonomyKey facetTaxonomyKey (optional)
+     * @param  string $includeSources includeSources (optional)
+     * @param  string $entityTermKey Scope the aspect rows to one named subject. It does NOT narrow the verdict distributions: each of them covers whatever the surface it rides on covers — the answer&#39;s whole family on a window figure and on a matrix cell, and the subjects filed under that row&#39;s term on a &#x60;terms[]&#x60; row — and this filter narrows none of those, so a request naming one subject receives the same distributions a request without it receives. (optional)
+     * @param  string $groupBy groupBy (optional)
+     * @param  string $sourceHosts sourceHosts (optional)
+     * @param  string $xAxisTaxonomyKey xAxisTaxonomyKey (optional)
+     * @param  string $yAxisTaxonomyKey yAxisTaxonomyKey (optional)
+     * @param  string $xAxisTerms xAxisTerms (optional)
+     * @param  string $yAxisTerms yAxisTerms (optional)
+     * @param  string $timezone timezone (optional)
+     * @param  float $buckets buckets (optional)
+     * @param  float $from from (optional)
+     * @param  float $to to (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['governancePromptMonitoringStatsControllerCombined'] to see the possible values for this operation
+     *
+     * @return GovernancePromptMonitoringStatsCombinedResponse
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function governancePromptMonitoringStatsControllerCombined($governancePromptMonitoringStatsCombinedRequest, $purposeTermKey = null, $promptKey = null, $engineKey = null, $localeKey = null, $country = null, $taxonomyTerms = null, $facetTaxonomyKey = null, $includeSources = null, $entityTermKey = null, $groupBy = null, $sourceHosts = null, $xAxisTaxonomyKey = null, $yAxisTaxonomyKey = null, $xAxisTerms = null, $yAxisTerms = null, $timezone = null, $buckets = null, $from = null, $to = null, string $contentType = self::contentTypes['governancePromptMonitoringStatsControllerCombined'][0])
+    {
+        [$response] = $this->governancePromptMonitoringStatsControllerCombinedWithHttpInfo($governancePromptMonitoringStatsCombinedRequest, $purposeTermKey, $promptKey, $engineKey, $localeKey, $country, $taxonomyTerms, $facetTaxonomyKey, $includeSources, $entityTermKey, $groupBy, $sourceHosts, $xAxisTaxonomyKey, $yAxisTaxonomyKey, $xAxisTerms, $yAxisTerms, $timezone, $buckets, $from, $to, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation governancePromptMonitoringStatsControllerCombinedWithHttpInfo.
+     *
+     * @param  GovernancePromptMonitoringStatsCombinedRequest $governancePromptMonitoringStatsCombinedRequest (required)
+     * @param  string $purposeTermKey (optional)
+     * @param  string $promptKey (optional)
+     * @param  string $engineKey (optional)
+     * @param  string $localeKey (optional)
+     * @param  string $country (optional)
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $facetTaxonomyKey (optional)
+     * @param  string $includeSources (optional)
+     * @param  string $entityTermKey Scope the aspect rows to one named subject. It does NOT narrow the verdict distributions: each of them covers whatever the surface it rides on covers — the answer&#39;s whole family on a window figure and on a matrix cell, and the subjects filed under that row&#39;s term on a &#x60;terms[]&#x60; row — and this filter narrows none of those, so a request naming one subject receives the same distributions a request without it receives. (optional)
+     * @param  string $groupBy (optional)
+     * @param  string $sourceHosts (optional)
+     * @param  string $xAxisTaxonomyKey (optional)
+     * @param  string $yAxisTaxonomyKey (optional)
+     * @param  string $xAxisTerms (optional)
+     * @param  string $yAxisTerms (optional)
+     * @param  string $timezone (optional)
+     * @param  float $buckets (optional)
+     * @param  float $from (optional)
+     * @param  float $to (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['governancePromptMonitoringStatsControllerCombined'] to see the possible values for this operation
+     *
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsCombinedResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function governancePromptMonitoringStatsControllerCombinedWithHttpInfo($governancePromptMonitoringStatsCombinedRequest, $purposeTermKey = null, $promptKey = null, $engineKey = null, $localeKey = null, $country = null, $taxonomyTerms = null, $facetTaxonomyKey = null, $includeSources = null, $entityTermKey = null, $groupBy = null, $sourceHosts = null, $xAxisTaxonomyKey = null, $yAxisTaxonomyKey = null, $xAxisTerms = null, $yAxisTerms = null, $timezone = null, $buckets = null, $from = null, $to = null, string $contentType = self::contentTypes['governancePromptMonitoringStatsControllerCombined'][0])
+    {
+        $request = $this->governancePromptMonitoringStatsControllerCombinedRequest($governancePromptMonitoringStatsCombinedRequest, $purposeTermKey, $promptKey, $engineKey, $localeKey, $country, $taxonomyTerms, $facetTaxonomyKey, $includeSources, $entityTermKey, $groupBy, $sourceHosts, $xAxisTaxonomyKey, $yAxisTaxonomyKey, $xAxisTerms, $yAxisTerms, $timezone, $buckets, $from, $to, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsCombinedResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsCombinedResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsCombinedResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+            }
+
+            $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsCombinedResponse';
+            if ('\SplFileObject' === $returnType) {
+                $content = $response->getBody(); // stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ('string' !== $returnType) {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders(),
+            ];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsCombinedResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    break;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation governancePromptMonitoringStatsControllerCombinedAsync.
+     *
+     * @param  GovernancePromptMonitoringStatsCombinedRequest $governancePromptMonitoringStatsCombinedRequest (required)
+     * @param  string $purposeTermKey (optional)
+     * @param  string $promptKey (optional)
+     * @param  string $engineKey (optional)
+     * @param  string $localeKey (optional)
+     * @param  string $country (optional)
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $facetTaxonomyKey (optional)
+     * @param  string $includeSources (optional)
+     * @param  string $entityTermKey Scope the aspect rows to one named subject. It does NOT narrow the verdict distributions: each of them covers whatever the surface it rides on covers — the answer&#39;s whole family on a window figure and on a matrix cell, and the subjects filed under that row&#39;s term on a &#x60;terms[]&#x60; row — and this filter narrows none of those, so a request naming one subject receives the same distributions a request without it receives. (optional)
+     * @param  string $groupBy (optional)
+     * @param  string $sourceHosts (optional)
+     * @param  string $xAxisTaxonomyKey (optional)
+     * @param  string $yAxisTaxonomyKey (optional)
+     * @param  string $xAxisTerms (optional)
+     * @param  string $yAxisTerms (optional)
+     * @param  string $timezone (optional)
+     * @param  float $buckets (optional)
+     * @param  float $from (optional)
+     * @param  float $to (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['governancePromptMonitoringStatsControllerCombined'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function governancePromptMonitoringStatsControllerCombinedAsync($governancePromptMonitoringStatsCombinedRequest, $purposeTermKey = null, $promptKey = null, $engineKey = null, $localeKey = null, $country = null, $taxonomyTerms = null, $facetTaxonomyKey = null, $includeSources = null, $entityTermKey = null, $groupBy = null, $sourceHosts = null, $xAxisTaxonomyKey = null, $yAxisTaxonomyKey = null, $xAxisTerms = null, $yAxisTerms = null, $timezone = null, $buckets = null, $from = null, $to = null, string $contentType = self::contentTypes['governancePromptMonitoringStatsControllerCombined'][0])
+    {
+        return $this->governancePromptMonitoringStatsControllerCombinedAsyncWithHttpInfo($governancePromptMonitoringStatsCombinedRequest, $purposeTermKey, $promptKey, $engineKey, $localeKey, $country, $taxonomyTerms, $facetTaxonomyKey, $includeSources, $entityTermKey, $groupBy, $sourceHosts, $xAxisTaxonomyKey, $yAxisTaxonomyKey, $xAxisTerms, $yAxisTerms, $timezone, $buckets, $from, $to, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            )
+        ;
+    }
+
+    /**
+     * Operation governancePromptMonitoringStatsControllerCombinedAsyncWithHttpInfo.
+     *
+     * @param  GovernancePromptMonitoringStatsCombinedRequest $governancePromptMonitoringStatsCombinedRequest (required)
+     * @param  string $purposeTermKey (optional)
+     * @param  string $promptKey (optional)
+     * @param  string $engineKey (optional)
+     * @param  string $localeKey (optional)
+     * @param  string $country (optional)
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $facetTaxonomyKey (optional)
+     * @param  string $includeSources (optional)
+     * @param  string $entityTermKey Scope the aspect rows to one named subject. It does NOT narrow the verdict distributions: each of them covers whatever the surface it rides on covers — the answer&#39;s whole family on a window figure and on a matrix cell, and the subjects filed under that row&#39;s term on a &#x60;terms[]&#x60; row — and this filter narrows none of those, so a request naming one subject receives the same distributions a request without it receives. (optional)
+     * @param  string $groupBy (optional)
+     * @param  string $sourceHosts (optional)
+     * @param  string $xAxisTaxonomyKey (optional)
+     * @param  string $yAxisTaxonomyKey (optional)
+     * @param  string $xAxisTerms (optional)
+     * @param  string $yAxisTerms (optional)
+     * @param  string $timezone (optional)
+     * @param  float $buckets (optional)
+     * @param  float $from (optional)
+     * @param  float $to (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['governancePromptMonitoringStatsControllerCombined'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function governancePromptMonitoringStatsControllerCombinedAsyncWithHttpInfo($governancePromptMonitoringStatsCombinedRequest, $purposeTermKey = null, $promptKey = null, $engineKey = null, $localeKey = null, $country = null, $taxonomyTerms = null, $facetTaxonomyKey = null, $includeSources = null, $entityTermKey = null, $groupBy = null, $sourceHosts = null, $xAxisTaxonomyKey = null, $yAxisTaxonomyKey = null, $xAxisTerms = null, $yAxisTerms = null, $timezone = null, $buckets = null, $from = null, $to = null, string $contentType = self::contentTypes['governancePromptMonitoringStatsControllerCombined'][0])
+    {
+        $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\GovernancePromptMonitoringStatsCombinedResponse';
+        $request = $this->governancePromptMonitoringStatsControllerCombinedRequest($governancePromptMonitoringStatsCombinedRequest, $purposeTermKey, $promptKey, $engineKey, $localeKey, $country, $taxonomyTerms, $facetTaxonomyKey, $includeSources, $entityTermKey, $groupBy, $sourceHosts, $xAxisTaxonomyKey, $yAxisTaxonomyKey, $xAxisTerms, $yAxisTerms, $timezone, $buckets, $from, $to, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ('\SplFileObject' === $returnType) {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('string' !== $returnType) {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            )
+        ;
+    }
+
+    /**
+     * Create request for operation 'governancePromptMonitoringStatsControllerCombined'.
+     *
+     * @param  GovernancePromptMonitoringStatsCombinedRequest $governancePromptMonitoringStatsCombinedRequest (required)
+     * @param  string $purposeTermKey (optional)
+     * @param  string $promptKey (optional)
+     * @param  string $engineKey (optional)
+     * @param  string $localeKey (optional)
+     * @param  string $country (optional)
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $facetTaxonomyKey (optional)
+     * @param  string $includeSources (optional)
+     * @param  string $entityTermKey Scope the aspect rows to one named subject. It does NOT narrow the verdict distributions: each of them covers whatever the surface it rides on covers — the answer&#39;s whole family on a window figure and on a matrix cell, and the subjects filed under that row&#39;s term on a &#x60;terms[]&#x60; row — and this filter narrows none of those, so a request naming one subject receives the same distributions a request without it receives. (optional)
+     * @param  string $groupBy (optional)
+     * @param  string $sourceHosts (optional)
+     * @param  string $xAxisTaxonomyKey (optional)
+     * @param  string $yAxisTaxonomyKey (optional)
+     * @param  string $xAxisTerms (optional)
+     * @param  string $yAxisTerms (optional)
+     * @param  string $timezone (optional)
+     * @param  float $buckets (optional)
+     * @param  float $from (optional)
+     * @param  float $to (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['governancePromptMonitoringStatsControllerCombined'] to see the possible values for this operation
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function governancePromptMonitoringStatsControllerCombinedRequest($governancePromptMonitoringStatsCombinedRequest, $purposeTermKey = null, $promptKey = null, $engineKey = null, $localeKey = null, $country = null, $taxonomyTerms = null, $facetTaxonomyKey = null, $includeSources = null, $entityTermKey = null, $groupBy = null, $sourceHosts = null, $xAxisTaxonomyKey = null, $yAxisTaxonomyKey = null, $xAxisTerms = null, $yAxisTerms = null, $timezone = null, $buckets = null, $from = null, $to = null, string $contentType = self::contentTypes['governancePromptMonitoringStatsControllerCombined'][0])
+    {
+        // verify the required parameter 'governancePromptMonitoringStatsCombinedRequest' is set
+        if (null === $governancePromptMonitoringStatsCombinedRequest || (is_array($governancePromptMonitoringStatsCombinedRequest) && 0 === count($governancePromptMonitoringStatsCombinedRequest))) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $governancePromptMonitoringStatsCombinedRequest when calling governancePromptMonitoringStatsControllerCombined'
+            );
+        }
+
+        $resourcePath = '/sync-core/governance-stats/prompt-monitoring/combined';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $purposeTermKey,
+            'purposeTermKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $promptKey,
+            'promptKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $engineKey,
+            'engineKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $localeKey,
+            'localeKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $country,
+            'country', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $taxonomyTerms,
+            'taxonomyTerms', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $facetTaxonomyKey,
+            'facetTaxonomyKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $includeSources,
+            'includeSources', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $entityTermKey,
+            'entityTermKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $groupBy,
+            'groupBy', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sourceHosts,
+            'sourceHosts', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $xAxisTaxonomyKey,
+            'xAxisTaxonomyKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $yAxisTaxonomyKey,
+            'yAxisTaxonomyKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $xAxisTerms,
+            'xAxisTerms', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $yAxisTerms,
+            'yAxisTerms', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $timezone,
+            'timezone', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $buckets,
+            'buckets', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $from,
+            'from', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $to,
+            'to', // param base name
+            'number', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($governancePromptMonitoringStatsCombinedRequest)) {
+            if (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = ObjectSerializer::guzzleJsonEncode(ObjectSerializer::sanitizeForSerialization($governancePromptMonitoringStatsCombinedRequest));
+            } else {
+                $httpBody = $governancePromptMonitoringStatsCombinedRequest;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem,
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = ObjectSerializer::guzzleJsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'POST',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation governancePromptMonitoringStatsControllerDailyHistory.
      *
      * @param  string $numberOfDays numberOfDays (required)
@@ -33475,7 +34338,8 @@ class DefaultApi
      * @param  string $contentItemKey contentItemKey (optional)
      * @param  string $page page (optional)
      * @param  string $itemsPerPage itemsPerPage (optional)
-     * @param  string $order Allowed: priority. Prefix with - or + for direction. (optional)
+     * @param  string $order Allowed: priority, firstDetectedAt, lastDetectedAt. Prefix with - or + for direction. (optional)
+     * @param  string $responsibilities Comma-separated responsibilities; an issue matching any of them is listed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['issueControllerList'] to see the possible values for this operation
      *
      * @return PagedIssueListResponse
@@ -33483,9 +34347,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function issueControllerList($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, string $contentType = self::contentTypes['issueControllerList'][0])
+    public function issueControllerList($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, $responsibilities = null, string $contentType = self::contentTypes['issueControllerList'][0])
     {
-        [$response] = $this->issueControllerListWithHttpInfo($site, $responsibility, $issueType, $status, $contentItemKey, $page, $itemsPerPage, $order, $contentType);
+        [$response] = $this->issueControllerListWithHttpInfo($site, $responsibility, $issueType, $status, $contentItemKey, $page, $itemsPerPage, $order, $responsibilities, $contentType);
 
         return $response;
     }
@@ -33500,7 +34364,8 @@ class DefaultApi
      * @param  string $contentItemKey (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
-     * @param  string $order Allowed: priority. Prefix with - or + for direction. (optional)
+     * @param  string $order Allowed: priority, firstDetectedAt, lastDetectedAt. Prefix with - or + for direction. (optional)
+     * @param  string $responsibilities Comma-separated responsibilities; an issue matching any of them is listed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['issueControllerList'] to see the possible values for this operation
      *
      * @return array of \EdgeBox\SyncCore\V2\Raw\Model\PagedIssueListResponse, HTTP status code, HTTP response headers (array of strings)
@@ -33508,9 +34373,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function issueControllerListWithHttpInfo($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, string $contentType = self::contentTypes['issueControllerList'][0])
+    public function issueControllerListWithHttpInfo($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, $responsibilities = null, string $contentType = self::contentTypes['issueControllerList'][0])
     {
-        $request = $this->issueControllerListRequest($site, $responsibility, $issueType, $status, $contentItemKey, $page, $itemsPerPage, $order, $contentType);
+        $request = $this->issueControllerListRequest($site, $responsibility, $issueType, $status, $contentItemKey, $page, $itemsPerPage, $order, $responsibilities, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -33608,16 +34473,17 @@ class DefaultApi
      * @param  string $contentItemKey (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
-     * @param  string $order Allowed: priority. Prefix with - or + for direction. (optional)
+     * @param  string $order Allowed: priority, firstDetectedAt, lastDetectedAt. Prefix with - or + for direction. (optional)
+     * @param  string $responsibilities Comma-separated responsibilities; an issue matching any of them is listed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['issueControllerList'] to see the possible values for this operation
      *
      * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
      */
-    public function issueControllerListAsync($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, string $contentType = self::contentTypes['issueControllerList'][0])
+    public function issueControllerListAsync($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, $responsibilities = null, string $contentType = self::contentTypes['issueControllerList'][0])
     {
-        return $this->issueControllerListAsyncWithHttpInfo($site, $responsibility, $issueType, $status, $contentItemKey, $page, $itemsPerPage, $order, $contentType)
+        return $this->issueControllerListAsyncWithHttpInfo($site, $responsibility, $issueType, $status, $contentItemKey, $page, $itemsPerPage, $order, $responsibilities, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -33636,17 +34502,18 @@ class DefaultApi
      * @param  string $contentItemKey (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
-     * @param  string $order Allowed: priority. Prefix with - or + for direction. (optional)
+     * @param  string $order Allowed: priority, firstDetectedAt, lastDetectedAt. Prefix with - or + for direction. (optional)
+     * @param  string $responsibilities Comma-separated responsibilities; an issue matching any of them is listed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['issueControllerList'] to see the possible values for this operation
      *
      * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
      */
-    public function issueControllerListAsyncWithHttpInfo($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, string $contentType = self::contentTypes['issueControllerList'][0])
+    public function issueControllerListAsyncWithHttpInfo($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, $responsibilities = null, string $contentType = self::contentTypes['issueControllerList'][0])
     {
         $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\PagedIssueListResponse';
-        $request = $this->issueControllerListRequest($site, $responsibility, $issueType, $status, $contentItemKey, $page, $itemsPerPage, $order, $contentType);
+        $request = $this->issueControllerListRequest($site, $responsibility, $issueType, $status, $contentItemKey, $page, $itemsPerPage, $order, $responsibilities, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -33696,14 +34563,15 @@ class DefaultApi
      * @param  string $contentItemKey (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
-     * @param  string $order Allowed: priority. Prefix with - or + for direction. (optional)
+     * @param  string $order Allowed: priority, firstDetectedAt, lastDetectedAt. Prefix with - or + for direction. (optional)
+     * @param  string $responsibilities Comma-separated responsibilities; an issue matching any of them is listed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['issueControllerList'] to see the possible values for this operation
      *
      * @return Request
      *
      * @throws \InvalidArgumentException
      */
-    public function issueControllerListRequest($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, string $contentType = self::contentTypes['issueControllerList'][0])
+    public function issueControllerListRequest($site = null, $responsibility = null, $issueType = null, $status = null, $contentItemKey = null, $page = null, $itemsPerPage = null, $order = null, $responsibilities = null, string $contentType = self::contentTypes['issueControllerList'][0])
     {
         $resourcePath = '/sync-core/issue';
         $formParams = [];
@@ -33779,6 +34647,15 @@ class DefaultApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $order,
             'order', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $responsibilities,
+            'responsibilities', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -40210,6 +41087,7 @@ class DefaultApi
      * @param  mixed $status status (optional)
      * @param  string $page page (optional)
      * @param  string $itemsPerPage itemsPerPage (optional)
+     * @param  string $search search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['monitoringPromptControllerList'] to see the possible values for this operation
      *
      * @return PagedMonitoringPromptListResponse
@@ -40217,9 +41095,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptControllerList($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
+    public function monitoringPromptControllerList($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, $search = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
     {
-        [$response] = $this->monitoringPromptControllerListWithHttpInfo($targetTermsKey, $termsKey, $staticTermsKey, $enginesKey, $localesKey, $templateTermsKey, $promptLocaleKey, $templatePromptKey, $countries, $type, $status, $page, $itemsPerPage, $contentType);
+        [$response] = $this->monitoringPromptControllerListWithHttpInfo($targetTermsKey, $termsKey, $staticTermsKey, $enginesKey, $localesKey, $templateTermsKey, $promptLocaleKey, $templatePromptKey, $countries, $type, $status, $page, $itemsPerPage, $search, $contentType);
 
         return $response;
     }
@@ -40240,6 +41118,7 @@ class DefaultApi
      * @param  mixed $status (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['monitoringPromptControllerList'] to see the possible values for this operation
      *
      * @return array of \EdgeBox\SyncCore\V2\Raw\Model\PagedMonitoringPromptListResponse, HTTP status code, HTTP response headers (array of strings)
@@ -40247,9 +41126,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptControllerListWithHttpInfo($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
+    public function monitoringPromptControllerListWithHttpInfo($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, $search = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
     {
-        $request = $this->monitoringPromptControllerListRequest($targetTermsKey, $termsKey, $staticTermsKey, $enginesKey, $localesKey, $templateTermsKey, $promptLocaleKey, $templatePromptKey, $countries, $type, $status, $page, $itemsPerPage, $contentType);
+        $request = $this->monitoringPromptControllerListRequest($targetTermsKey, $termsKey, $staticTermsKey, $enginesKey, $localesKey, $templateTermsKey, $promptLocaleKey, $templatePromptKey, $countries, $type, $status, $page, $itemsPerPage, $search, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -40353,15 +41232,16 @@ class DefaultApi
      * @param  mixed $status (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['monitoringPromptControllerList'] to see the possible values for this operation
      *
      * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptControllerListAsync($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
+    public function monitoringPromptControllerListAsync($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, $search = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
     {
-        return $this->monitoringPromptControllerListAsyncWithHttpInfo($targetTermsKey, $termsKey, $staticTermsKey, $enginesKey, $localesKey, $templateTermsKey, $promptLocaleKey, $templatePromptKey, $countries, $type, $status, $page, $itemsPerPage, $contentType)
+        return $this->monitoringPromptControllerListAsyncWithHttpInfo($targetTermsKey, $termsKey, $staticTermsKey, $enginesKey, $localesKey, $templateTermsKey, $promptLocaleKey, $templatePromptKey, $countries, $type, $status, $page, $itemsPerPage, $search, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -40386,16 +41266,17 @@ class DefaultApi
      * @param  mixed $status (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['monitoringPromptControllerList'] to see the possible values for this operation
      *
      * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptControllerListAsyncWithHttpInfo($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
+    public function monitoringPromptControllerListAsyncWithHttpInfo($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, $search = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
     {
         $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\PagedMonitoringPromptListResponse';
-        $request = $this->monitoringPromptControllerListRequest($targetTermsKey, $termsKey, $staticTermsKey, $enginesKey, $localesKey, $templateTermsKey, $promptLocaleKey, $templatePromptKey, $countries, $type, $status, $page, $itemsPerPage, $contentType);
+        $request = $this->monitoringPromptControllerListRequest($targetTermsKey, $termsKey, $staticTermsKey, $enginesKey, $localesKey, $templateTermsKey, $promptLocaleKey, $templatePromptKey, $countries, $type, $status, $page, $itemsPerPage, $search, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -40451,13 +41332,14 @@ class DefaultApi
      * @param  mixed $status (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['monitoringPromptControllerList'] to see the possible values for this operation
      *
      * @return Request
      *
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptControllerListRequest($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
+    public function monitoringPromptControllerListRequest($targetTermsKey = null, $termsKey = null, $staticTermsKey = null, $enginesKey = null, $localesKey = null, $templateTermsKey = null, $promptLocaleKey = null, $templatePromptKey = null, $countries = null, $type = null, $status = null, $page = null, $itemsPerPage = null, $search = null, string $contentType = self::contentTypes['monitoringPromptControllerList'][0])
     {
         $resourcePath = '/sync-core/monitoring-prompt';
         $formParams = [];
@@ -40578,6 +41460,15 @@ class DefaultApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $itemsPerPage,
             'itemsPerPage', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -40954,7 +41845,7 @@ class DefaultApi
      * @param  ClientMonitoringPromptRecommendationConfirmDto $clientMonitoringPromptRecommendationConfirmDto clientMonitoringPromptRecommendationConfirmDto (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['monitoringPromptControllerRecommendationConfirm'] to see the possible values for this operation
      *
-     * @return ClientMonitoringPromptRecommendationConfirmErrorDto[]|ClientMonitoringPromptRecommendationConfirmResultDto
+     * @return ClientMonitoringPromptRecommendationConfirmRejectionDto|ClientMonitoringPromptRecommendationConfirmResultDto
      *
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -40972,7 +41863,7 @@ class DefaultApi
      * @param  ClientMonitoringPromptRecommendationConfirmDto $clientMonitoringPromptRecommendationConfirmDto (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['monitoringPromptControllerRecommendationConfirm'] to see the possible values for this operation
      *
-     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmResultDto|\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmErrorDto[], HTTP status code, HTTP response headers (array of strings)
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmResultDto|\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmRejectionDto, HTTP status code, HTTP response headers (array of strings)
      *
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -41035,17 +41926,17 @@ class DefaultApi
                     ];
 
                 case 400:
-                    if ('\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmErrorDto[]' === '\SplFileObject') {
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmRejectionDto' === '\SplFileObject') {
                         $content = $response->getBody(); // stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmErrorDto[]' !== 'string') {
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmRejectionDto' !== 'string') {
                             $content = json_decode($content);
                         }
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmErrorDto[]', []),
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmRejectionDto', []),
                         $response->getStatusCode(),
                         $response->getHeaders(),
                     ];
@@ -41081,7 +41972,7 @@ class DefaultApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmErrorDto[]',
+                        '\EdgeBox\SyncCore\V2\Raw\Model\ClientMonitoringPromptRecommendationConfirmRejectionDto',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -42443,6 +43334,20 @@ class DefaultApi
     /**
      * Operation monitoringPromptRunControllerCountAnswerExport.
      *
+     * @param  string $taxonomyTerms taxonomyTerms (optional)
+     * @param  string $mentionedTermKey mentionedTermKey (optional)
+     * @param  string $citedTermKey citedTermKey (optional)
+     * @param  string $citedDomain citedDomain (optional)
+     * @param  string $citedHost citedHost (optional)
+     * @param  string $untrackedCoSubjectNorm untrackedCoSubjectNorm (optional)
+     * @param  string $aspectTermKey aspectTermKey (optional)
+     * @param  string $notMentionedFacetKey notMentionedFacetKey (optional)
+     * @param  string $mentionedFacetKey mentionedFacetKey (optional)
+     * @param  string $noWinner noWinner (optional)
+     * @param  string $recommendedFacetKey recommendedFacetKey (optional)
+     * @param  string $recommendedTermKey recommendedTermKey (optional)
+     * @param  string $localeKey localeKey (optional)
+     * @param  string $promptPurposeTermKey promptPurposeTermKey (optional)
      * @param  string $prompts prompts (optional)
      * @param  string $countryLocales countryLocales (optional)
      * @param  string $engines engines (optional)
@@ -42455,9 +43360,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerCountAnswerExport($prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
+    public function monitoringPromptRunControllerCountAnswerExport($taxonomyTerms = null, $mentionedTermKey = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $untrackedCoSubjectNorm = null, $aspectTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $noWinner = null, $recommendedFacetKey = null, $recommendedTermKey = null, $localeKey = null, $promptPurposeTermKey = null, $prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
     {
-        [$response] = $this->monitoringPromptRunControllerCountAnswerExportWithHttpInfo($prompts, $countryLocales, $engines, $to, $from, $contentType);
+        [$response] = $this->monitoringPromptRunControllerCountAnswerExportWithHttpInfo($taxonomyTerms, $mentionedTermKey, $citedTermKey, $citedDomain, $citedHost, $untrackedCoSubjectNorm, $aspectTermKey, $notMentionedFacetKey, $mentionedFacetKey, $noWinner, $recommendedFacetKey, $recommendedTermKey, $localeKey, $promptPurposeTermKey, $prompts, $countryLocales, $engines, $to, $from, $contentType);
 
         return $response;
     }
@@ -42465,6 +43370,20 @@ class DefaultApi
     /**
      * Operation monitoringPromptRunControllerCountAnswerExportWithHttpInfo.
      *
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $mentionedTermKey (optional)
+     * @param  string $citedTermKey (optional)
+     * @param  string $citedDomain (optional)
+     * @param  string $citedHost (optional)
+     * @param  string $untrackedCoSubjectNorm (optional)
+     * @param  string $aspectTermKey (optional)
+     * @param  string $notMentionedFacetKey (optional)
+     * @param  string $mentionedFacetKey (optional)
+     * @param  string $noWinner (optional)
+     * @param  string $recommendedFacetKey (optional)
+     * @param  string $recommendedTermKey (optional)
+     * @param  string $localeKey (optional)
+     * @param  string $promptPurposeTermKey (optional)
      * @param  string $prompts (optional)
      * @param  string $countryLocales (optional)
      * @param  string $engines (optional)
@@ -42477,9 +43396,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerCountAnswerExportWithHttpInfo($prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
+    public function monitoringPromptRunControllerCountAnswerExportWithHttpInfo($taxonomyTerms = null, $mentionedTermKey = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $untrackedCoSubjectNorm = null, $aspectTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $noWinner = null, $recommendedFacetKey = null, $recommendedTermKey = null, $localeKey = null, $promptPurposeTermKey = null, $prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
     {
-        $request = $this->monitoringPromptRunControllerCountAnswerExportRequest($prompts, $countryLocales, $engines, $to, $from, $contentType);
+        $request = $this->monitoringPromptRunControllerCountAnswerExportRequest($taxonomyTerms, $mentionedTermKey, $citedTermKey, $citedDomain, $citedHost, $untrackedCoSubjectNorm, $aspectTermKey, $notMentionedFacetKey, $mentionedFacetKey, $noWinner, $recommendedFacetKey, $recommendedTermKey, $localeKey, $promptPurposeTermKey, $prompts, $countryLocales, $engines, $to, $from, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -42570,6 +43489,20 @@ class DefaultApi
     /**
      * Operation monitoringPromptRunControllerCountAnswerExportAsync.
      *
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $mentionedTermKey (optional)
+     * @param  string $citedTermKey (optional)
+     * @param  string $citedDomain (optional)
+     * @param  string $citedHost (optional)
+     * @param  string $untrackedCoSubjectNorm (optional)
+     * @param  string $aspectTermKey (optional)
+     * @param  string $notMentionedFacetKey (optional)
+     * @param  string $mentionedFacetKey (optional)
+     * @param  string $noWinner (optional)
+     * @param  string $recommendedFacetKey (optional)
+     * @param  string $recommendedTermKey (optional)
+     * @param  string $localeKey (optional)
+     * @param  string $promptPurposeTermKey (optional)
      * @param  string $prompts (optional)
      * @param  string $countryLocales (optional)
      * @param  string $engines (optional)
@@ -42581,9 +43514,9 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerCountAnswerExportAsync($prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
+    public function monitoringPromptRunControllerCountAnswerExportAsync($taxonomyTerms = null, $mentionedTermKey = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $untrackedCoSubjectNorm = null, $aspectTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $noWinner = null, $recommendedFacetKey = null, $recommendedTermKey = null, $localeKey = null, $promptPurposeTermKey = null, $prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
     {
-        return $this->monitoringPromptRunControllerCountAnswerExportAsyncWithHttpInfo($prompts, $countryLocales, $engines, $to, $from, $contentType)
+        return $this->monitoringPromptRunControllerCountAnswerExportAsyncWithHttpInfo($taxonomyTerms, $mentionedTermKey, $citedTermKey, $citedDomain, $citedHost, $untrackedCoSubjectNorm, $aspectTermKey, $notMentionedFacetKey, $mentionedFacetKey, $noWinner, $recommendedFacetKey, $recommendedTermKey, $localeKey, $promptPurposeTermKey, $prompts, $countryLocales, $engines, $to, $from, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -42595,6 +43528,20 @@ class DefaultApi
     /**
      * Operation monitoringPromptRunControllerCountAnswerExportAsyncWithHttpInfo.
      *
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $mentionedTermKey (optional)
+     * @param  string $citedTermKey (optional)
+     * @param  string $citedDomain (optional)
+     * @param  string $citedHost (optional)
+     * @param  string $untrackedCoSubjectNorm (optional)
+     * @param  string $aspectTermKey (optional)
+     * @param  string $notMentionedFacetKey (optional)
+     * @param  string $mentionedFacetKey (optional)
+     * @param  string $noWinner (optional)
+     * @param  string $recommendedFacetKey (optional)
+     * @param  string $recommendedTermKey (optional)
+     * @param  string $localeKey (optional)
+     * @param  string $promptPurposeTermKey (optional)
      * @param  string $prompts (optional)
      * @param  string $countryLocales (optional)
      * @param  string $engines (optional)
@@ -42606,10 +43553,10 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerCountAnswerExportAsyncWithHttpInfo($prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
+    public function monitoringPromptRunControllerCountAnswerExportAsyncWithHttpInfo($taxonomyTerms = null, $mentionedTermKey = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $untrackedCoSubjectNorm = null, $aspectTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $noWinner = null, $recommendedFacetKey = null, $recommendedTermKey = null, $localeKey = null, $promptPurposeTermKey = null, $prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
     {
         $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\AnswerExportCountResponse';
-        $request = $this->monitoringPromptRunControllerCountAnswerExportRequest($prompts, $countryLocales, $engines, $to, $from, $contentType);
+        $request = $this->monitoringPromptRunControllerCountAnswerExportRequest($taxonomyTerms, $mentionedTermKey, $citedTermKey, $citedDomain, $citedHost, $untrackedCoSubjectNorm, $aspectTermKey, $notMentionedFacetKey, $mentionedFacetKey, $noWinner, $recommendedFacetKey, $recommendedTermKey, $localeKey, $promptPurposeTermKey, $prompts, $countryLocales, $engines, $to, $from, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -42652,6 +43599,20 @@ class DefaultApi
     /**
      * Create request for operation 'monitoringPromptRunControllerCountAnswerExport'.
      *
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $mentionedTermKey (optional)
+     * @param  string $citedTermKey (optional)
+     * @param  string $citedDomain (optional)
+     * @param  string $citedHost (optional)
+     * @param  string $untrackedCoSubjectNorm (optional)
+     * @param  string $aspectTermKey (optional)
+     * @param  string $notMentionedFacetKey (optional)
+     * @param  string $mentionedFacetKey (optional)
+     * @param  string $noWinner (optional)
+     * @param  string $recommendedFacetKey (optional)
+     * @param  string $recommendedTermKey (optional)
+     * @param  string $localeKey (optional)
+     * @param  string $promptPurposeTermKey (optional)
      * @param  string $prompts (optional)
      * @param  string $countryLocales (optional)
      * @param  string $engines (optional)
@@ -42663,7 +43624,7 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerCountAnswerExportRequest($prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
+    public function monitoringPromptRunControllerCountAnswerExportRequest($taxonomyTerms = null, $mentionedTermKey = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $untrackedCoSubjectNorm = null, $aspectTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $noWinner = null, $recommendedFacetKey = null, $recommendedTermKey = null, $localeKey = null, $promptPurposeTermKey = null, $prompts = null, $countryLocales = null, $engines = null, $to = null, $from = null, string $contentType = self::contentTypes['monitoringPromptRunControllerCountAnswerExport'][0])
     {
         $resourcePath = '/sync-core/monitoring-prompt-run/export/answers/count';
         $formParams = [];
@@ -42672,6 +43633,132 @@ class DefaultApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $taxonomyTerms,
+            'taxonomyTerms', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mentionedTermKey,
+            'mentionedTermKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $citedTermKey,
+            'citedTermKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $citedDomain,
+            'citedDomain', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $citedHost,
+            'citedHost', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $untrackedCoSubjectNorm,
+            'untrackedCoSubjectNorm', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $aspectTermKey,
+            'aspectTermKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $notMentionedFacetKey,
+            'notMentionedFacetKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mentionedFacetKey,
+            'mentionedFacetKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $noWinner,
+            'noWinner', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $recommendedFacetKey,
+            'recommendedFacetKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $recommendedTermKey,
+            'recommendedTermKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $localeKey,
+            'localeKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $promptPurposeTermKey,
+            'promptPurposeTermKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $prompts,
@@ -43082,6 +44169,8 @@ class DefaultApi
      * @param  string $before before (optional)
      * @param  string $after after (optional)
      * @param  string $promptTranslationLocaleKey promptTranslationLocaleKey (optional)
+     * @param  string $taxonomyTerms taxonomyTerms (optional)
+     * @param  string $mentionedTermKey mentionedTermKey (optional)
      * @param  string $notMentionedFacetKey notMentionedFacetKey (optional)
      * @param  string $mentionedFacetKey mentionedFacetKey (optional)
      * @param  string $localeKey localeKey (optional)
@@ -43106,9 +44195,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerList($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
+    public function monitoringPromptRunControllerList($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $taxonomyTerms = null, $mentionedTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
     {
-        [$response] = $this->monitoringPromptRunControllerListWithHttpInfo($contentItemKey, $before, $after, $promptTranslationLocaleKey, $notMentionedFacetKey, $mentionedFacetKey, $localeKey, $engineKey, $promptPurposeTermKey, $noWinner, $untrackedCoSubjectNorm, $citedTermKey, $citedDomain, $citedHost, $aspectTermKey, $recommendedFacetKey, $recommendedTermKey, $promptKey, $status, $page, $itemsPerPage, $contentType);
+        [$response] = $this->monitoringPromptRunControllerListWithHttpInfo($contentItemKey, $before, $after, $promptTranslationLocaleKey, $taxonomyTerms, $mentionedTermKey, $notMentionedFacetKey, $mentionedFacetKey, $localeKey, $engineKey, $promptPurposeTermKey, $noWinner, $untrackedCoSubjectNorm, $citedTermKey, $citedDomain, $citedHost, $aspectTermKey, $recommendedFacetKey, $recommendedTermKey, $promptKey, $status, $page, $itemsPerPage, $contentType);
 
         return $response;
     }
@@ -43120,6 +44209,8 @@ class DefaultApi
      * @param  string $before (optional)
      * @param  string $after (optional)
      * @param  string $promptTranslationLocaleKey (optional)
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $mentionedTermKey (optional)
      * @param  string $notMentionedFacetKey (optional)
      * @param  string $mentionedFacetKey (optional)
      * @param  string $localeKey (optional)
@@ -43144,9 +44235,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerListWithHttpInfo($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
+    public function monitoringPromptRunControllerListWithHttpInfo($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $taxonomyTerms = null, $mentionedTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
     {
-        $request = $this->monitoringPromptRunControllerListRequest($contentItemKey, $before, $after, $promptTranslationLocaleKey, $notMentionedFacetKey, $mentionedFacetKey, $localeKey, $engineKey, $promptPurposeTermKey, $noWinner, $untrackedCoSubjectNorm, $citedTermKey, $citedDomain, $citedHost, $aspectTermKey, $recommendedFacetKey, $recommendedTermKey, $promptKey, $status, $page, $itemsPerPage, $contentType);
+        $request = $this->monitoringPromptRunControllerListRequest($contentItemKey, $before, $after, $promptTranslationLocaleKey, $taxonomyTerms, $mentionedTermKey, $notMentionedFacetKey, $mentionedFacetKey, $localeKey, $engineKey, $promptPurposeTermKey, $noWinner, $untrackedCoSubjectNorm, $citedTermKey, $citedDomain, $citedHost, $aspectTermKey, $recommendedFacetKey, $recommendedTermKey, $promptKey, $status, $page, $itemsPerPage, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -43241,6 +44332,8 @@ class DefaultApi
      * @param  string $before (optional)
      * @param  string $after (optional)
      * @param  string $promptTranslationLocaleKey (optional)
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $mentionedTermKey (optional)
      * @param  string $notMentionedFacetKey (optional)
      * @param  string $mentionedFacetKey (optional)
      * @param  string $localeKey (optional)
@@ -43264,9 +44357,9 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerListAsync($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
+    public function monitoringPromptRunControllerListAsync($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $taxonomyTerms = null, $mentionedTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
     {
-        return $this->monitoringPromptRunControllerListAsyncWithHttpInfo($contentItemKey, $before, $after, $promptTranslationLocaleKey, $notMentionedFacetKey, $mentionedFacetKey, $localeKey, $engineKey, $promptPurposeTermKey, $noWinner, $untrackedCoSubjectNorm, $citedTermKey, $citedDomain, $citedHost, $aspectTermKey, $recommendedFacetKey, $recommendedTermKey, $promptKey, $status, $page, $itemsPerPage, $contentType)
+        return $this->monitoringPromptRunControllerListAsyncWithHttpInfo($contentItemKey, $before, $after, $promptTranslationLocaleKey, $taxonomyTerms, $mentionedTermKey, $notMentionedFacetKey, $mentionedFacetKey, $localeKey, $engineKey, $promptPurposeTermKey, $noWinner, $untrackedCoSubjectNorm, $citedTermKey, $citedDomain, $citedHost, $aspectTermKey, $recommendedFacetKey, $recommendedTermKey, $promptKey, $status, $page, $itemsPerPage, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -43282,6 +44375,8 @@ class DefaultApi
      * @param  string $before (optional)
      * @param  string $after (optional)
      * @param  string $promptTranslationLocaleKey (optional)
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $mentionedTermKey (optional)
      * @param  string $notMentionedFacetKey (optional)
      * @param  string $mentionedFacetKey (optional)
      * @param  string $localeKey (optional)
@@ -43305,10 +44400,10 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerListAsyncWithHttpInfo($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
+    public function monitoringPromptRunControllerListAsyncWithHttpInfo($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $taxonomyTerms = null, $mentionedTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
     {
         $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\PagedMonitoringPromptRunListResponse';
-        $request = $this->monitoringPromptRunControllerListRequest($contentItemKey, $before, $after, $promptTranslationLocaleKey, $notMentionedFacetKey, $mentionedFacetKey, $localeKey, $engineKey, $promptPurposeTermKey, $noWinner, $untrackedCoSubjectNorm, $citedTermKey, $citedDomain, $citedHost, $aspectTermKey, $recommendedFacetKey, $recommendedTermKey, $promptKey, $status, $page, $itemsPerPage, $contentType);
+        $request = $this->monitoringPromptRunControllerListRequest($contentItemKey, $before, $after, $promptTranslationLocaleKey, $taxonomyTerms, $mentionedTermKey, $notMentionedFacetKey, $mentionedFacetKey, $localeKey, $engineKey, $promptPurposeTermKey, $noWinner, $untrackedCoSubjectNorm, $citedTermKey, $citedDomain, $citedHost, $aspectTermKey, $recommendedFacetKey, $recommendedTermKey, $promptKey, $status, $page, $itemsPerPage, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -43355,6 +44450,8 @@ class DefaultApi
      * @param  string $before (optional)
      * @param  string $after (optional)
      * @param  string $promptTranslationLocaleKey (optional)
+     * @param  string $taxonomyTerms (optional)
+     * @param  string $mentionedTermKey (optional)
      * @param  string $notMentionedFacetKey (optional)
      * @param  string $mentionedFacetKey (optional)
      * @param  string $localeKey (optional)
@@ -43378,7 +44475,7 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      */
-    public function monitoringPromptRunControllerListRequest($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
+    public function monitoringPromptRunControllerListRequest($contentItemKey = null, $before = null, $after = null, $promptTranslationLocaleKey = null, $taxonomyTerms = null, $mentionedTermKey = null, $notMentionedFacetKey = null, $mentionedFacetKey = null, $localeKey = null, $engineKey = null, $promptPurposeTermKey = null, $noWinner = null, $untrackedCoSubjectNorm = null, $citedTermKey = null, $citedDomain = null, $citedHost = null, $aspectTermKey = null, $recommendedFacetKey = null, $recommendedTermKey = null, $promptKey = null, $status = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['monitoringPromptRunControllerList'][0])
     {
         $resourcePath = '/sync-core/monitoring-prompt-run';
         $formParams = [];
@@ -43418,6 +44515,24 @@ class DefaultApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $promptTranslationLocaleKey,
             'promptTranslationLocaleKey', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $taxonomyTerms,
+            'taxonomyTerms', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mentionedTermKey,
+            'mentionedTermKey', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -43911,6 +45026,313 @@ class DefaultApi
 
         return new Request(
             'POST',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation onboardingUtilityControllerGetAnalysisStatus.
+     *
+     * @param  string $taskGroupId taskGroupId (optional)
+     * @param  string $siteUuid siteUuid (optional)
+     * @param  string $siteId siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'] to see the possible values for this operation
+     *
+     * @return OnboardingAnalysisStatusDto
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetAnalysisStatus($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'][0])
+    {
+        [$response] = $this->onboardingUtilityControllerGetAnalysisStatusWithHttpInfo($taskGroupId, $siteUuid, $siteId, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation onboardingUtilityControllerGetAnalysisStatusWithHttpInfo.
+     *
+     * @param  string $taskGroupId (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'] to see the possible values for this operation
+     *
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\OnboardingAnalysisStatusDto, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetAnalysisStatusWithHttpInfo($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'][0])
+    {
+        $request = $this->onboardingUtilityControllerGetAnalysisStatusRequest($taskGroupId, $siteUuid, $siteId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\OnboardingAnalysisStatusDto' === '\SplFileObject') {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\OnboardingAnalysisStatusDto' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\OnboardingAnalysisStatusDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+            }
+
+            $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\OnboardingAnalysisStatusDto';
+            if ('\SplFileObject' === $returnType) {
+                $content = $response->getBody(); // stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ('string' !== $returnType) {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders(),
+            ];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\EdgeBox\SyncCore\V2\Raw\Model\OnboardingAnalysisStatusDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    break;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation onboardingUtilityControllerGetAnalysisStatusAsync.
+     *
+     * @param  string $taskGroupId (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetAnalysisStatusAsync($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'][0])
+    {
+        return $this->onboardingUtilityControllerGetAnalysisStatusAsyncWithHttpInfo($taskGroupId, $siteUuid, $siteId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            )
+        ;
+    }
+
+    /**
+     * Operation onboardingUtilityControllerGetAnalysisStatusAsyncWithHttpInfo.
+     *
+     * @param  string $taskGroupId (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetAnalysisStatusAsyncWithHttpInfo($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'][0])
+    {
+        $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\OnboardingAnalysisStatusDto';
+        $request = $this->onboardingUtilityControllerGetAnalysisStatusRequest($taskGroupId, $siteUuid, $siteId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ('\SplFileObject' === $returnType) {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('string' !== $returnType) {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            )
+        ;
+    }
+
+    /**
+     * Create request for operation 'onboardingUtilityControllerGetAnalysisStatus'.
+     *
+     * @param  string $taskGroupId (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'] to see the possible values for this operation
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetAnalysisStatusRequest($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetAnalysisStatus'][0])
+    {
+        $resourcePath = '/sync-core/onboarding/governance/analysis-status';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $taskGroupId,
+            'taskGroupId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $siteUuid,
+            'siteUuid', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $siteId,
+            'siteId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem,
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = ObjectSerializer::guzzleJsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'GET',
             $operationHost.$resourcePath.($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -45989,6 +47411,313 @@ class DefaultApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $taskGroupId,
             'taskGroupId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem,
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = ObjectSerializer::guzzleJsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'GET',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation onboardingUtilityControllerGetTagCategoryRecommendations.
+     *
+     * @param  string $taskGroupId taskGroupId (optional)
+     * @param  string $siteUuid siteUuid (optional)
+     * @param  string $siteId siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'] to see the possible values for this operation
+     *
+     * @return OnboardingTagCategoryRecommendationsDto
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetTagCategoryRecommendations($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'][0])
+    {
+        [$response] = $this->onboardingUtilityControllerGetTagCategoryRecommendationsWithHttpInfo($taskGroupId, $siteUuid, $siteId, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation onboardingUtilityControllerGetTagCategoryRecommendationsWithHttpInfo.
+     *
+     * @param  string $taskGroupId (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'] to see the possible values for this operation
+     *
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\OnboardingTagCategoryRecommendationsDto, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetTagCategoryRecommendationsWithHttpInfo($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'][0])
+    {
+        $request = $this->onboardingUtilityControllerGetTagCategoryRecommendationsRequest($taskGroupId, $siteUuid, $siteId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\OnboardingTagCategoryRecommendationsDto' === '\SplFileObject') {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\OnboardingTagCategoryRecommendationsDto' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\OnboardingTagCategoryRecommendationsDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+            }
+
+            $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\OnboardingTagCategoryRecommendationsDto';
+            if ('\SplFileObject' === $returnType) {
+                $content = $response->getBody(); // stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ('string' !== $returnType) {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders(),
+            ];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\EdgeBox\SyncCore\V2\Raw\Model\OnboardingTagCategoryRecommendationsDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    break;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation onboardingUtilityControllerGetTagCategoryRecommendationsAsync.
+     *
+     * @param  string $taskGroupId (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetTagCategoryRecommendationsAsync($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'][0])
+    {
+        return $this->onboardingUtilityControllerGetTagCategoryRecommendationsAsyncWithHttpInfo($taskGroupId, $siteUuid, $siteId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            )
+        ;
+    }
+
+    /**
+     * Operation onboardingUtilityControllerGetTagCategoryRecommendationsAsyncWithHttpInfo.
+     *
+     * @param  string $taskGroupId (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetTagCategoryRecommendationsAsyncWithHttpInfo($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'][0])
+    {
+        $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\OnboardingTagCategoryRecommendationsDto';
+        $request = $this->onboardingUtilityControllerGetTagCategoryRecommendationsRequest($taskGroupId, $siteUuid, $siteId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ('\SplFileObject' === $returnType) {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('string' !== $returnType) {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            )
+        ;
+    }
+
+    /**
+     * Create request for operation 'onboardingUtilityControllerGetTagCategoryRecommendations'.
+     *
+     * @param  string $taskGroupId (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $siteId (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'] to see the possible values for this operation
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function onboardingUtilityControllerGetTagCategoryRecommendationsRequest($taskGroupId = null, $siteUuid = null, $siteId = null, string $contentType = self::contentTypes['onboardingUtilityControllerGetTagCategoryRecommendations'][0])
+    {
+        $resourcePath = '/sync-core/onboarding/governance/tag-category-recommendations';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $taskGroupId,
+            'taskGroupId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $siteUuid,
+            'siteUuid', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $siteId,
+            'siteId', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -52301,6 +54030,596 @@ class DefaultApi
     }
 
     /**
+     * Operation remoteEntityRevisionControllerGetAffectedSites.
+     *
+     * @param  string $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'] to see the possible values for this operation
+     *
+     * @return RemoteEntityAffectedSites
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSites($id, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'][0])
+    {
+        [$response] = $this->remoteEntityRevisionControllerGetAffectedSitesWithHttpInfo($id, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerGetAffectedSitesWithHttpInfo.
+     *
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'] to see the possible values for this operation
+     *
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSitesWithHttpInfo($id, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'][0])
+    {
+        $request = $this->remoteEntityRevisionControllerGetAffectedSitesRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites' === '\SplFileObject') {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+            }
+
+            $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites';
+            if ('\SplFileObject' === $returnType) {
+                $content = $response->getBody(); // stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ('string' !== $returnType) {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders(),
+            ];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    break;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerGetAffectedSitesAsync.
+     *
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSitesAsync($id, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'][0])
+    {
+        return $this->remoteEntityRevisionControllerGetAffectedSitesAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            )
+        ;
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerGetAffectedSitesAsyncWithHttpInfo.
+     *
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSitesAsyncWithHttpInfo($id, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'][0])
+    {
+        $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites';
+        $request = $this->remoteEntityRevisionControllerGetAffectedSitesRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ('\SplFileObject' === $returnType) {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('string' !== $returnType) {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            )
+        ;
+    }
+
+    /**
+     * Create request for operation 'remoteEntityRevisionControllerGetAffectedSites'.
+     *
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'] to see the possible values for this operation
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSitesRequest($id, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSites'][0])
+    {
+        // verify the required parameter 'id' is set
+        if (null === $id || (is_array($id) && 0 === count($id))) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling remoteEntityRevisionControllerGetAffectedSites'
+            );
+        }
+
+        $resourcePath = '/sync-core/remote-entity-revision/{id}/affected-sites';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // path params
+        if (null !== $id) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem,
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = ObjectSerializer::guzzleJsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'GET',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerGetAffectedSitesForSite.
+     *
+     * @param  string $uuid uuid (required)
+     * @param  string $entityId entityId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'] to see the possible values for this operation
+     *
+     * @return RemoteEntityAffectedSites
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSitesForSite($uuid, $entityId, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'][0])
+    {
+        [$response] = $this->remoteEntityRevisionControllerGetAffectedSitesForSiteWithHttpInfo($uuid, $entityId, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerGetAffectedSitesForSiteWithHttpInfo.
+     *
+     * @param  string $uuid (required)
+     * @param  string $entityId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'] to see the possible values for this operation
+     *
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSitesForSiteWithHttpInfo($uuid, $entityId, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'][0])
+    {
+        $request = $this->remoteEntityRevisionControllerGetAffectedSitesForSiteRequest($uuid, $entityId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites' === '\SplFileObject') {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+            }
+
+            $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites';
+            if ('\SplFileObject' === $returnType) {
+                $content = $response->getBody(); // stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ('string' !== $returnType) {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders(),
+            ];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    break;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerGetAffectedSitesForSiteAsync.
+     *
+     * @param  string $uuid (required)
+     * @param  string $entityId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSitesForSiteAsync($uuid, $entityId, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'][0])
+    {
+        return $this->remoteEntityRevisionControllerGetAffectedSitesForSiteAsyncWithHttpInfo($uuid, $entityId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            )
+        ;
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerGetAffectedSitesForSiteAsyncWithHttpInfo.
+     *
+     * @param  string $uuid (required)
+     * @param  string $entityId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSitesForSiteAsyncWithHttpInfo($uuid, $entityId, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'][0])
+    {
+        $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityAffectedSites';
+        $request = $this->remoteEntityRevisionControllerGetAffectedSitesForSiteRequest($uuid, $entityId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ('\SplFileObject' === $returnType) {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('string' !== $returnType) {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            )
+        ;
+    }
+
+    /**
+     * Create request for operation 'remoteEntityRevisionControllerGetAffectedSitesForSite'.
+     *
+     * @param  string $uuid (required)
+     * @param  string $entityId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'] to see the possible values for this operation
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerGetAffectedSitesForSiteRequest($uuid, $entityId, string $contentType = self::contentTypes['remoteEntityRevisionControllerGetAffectedSitesForSite'][0])
+    {
+        // verify the required parameter 'uuid' is set
+        if (null === $uuid || (is_array($uuid) && 0 === count($uuid))) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $uuid when calling remoteEntityRevisionControllerGetAffectedSitesForSite'
+            );
+        }
+
+        // verify the required parameter 'entityId' is set
+        if (null === $entityId || (is_array($entityId) && 0 === count($entityId))) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $entityId when calling remoteEntityRevisionControllerGetAffectedSitesForSite'
+            );
+        }
+
+        $resourcePath = '/sync-core/remote-entity-revision/site/{uuid}/entity/{entityId}/affected-sites';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // path params
+        if (null !== $uuid) {
+            $resourcePath = str_replace(
+                '{uuid}',
+                ObjectSerializer::toPathValue($uuid),
+                $resourcePath
+            );
+        }
+        // path params
+        if (null !== $entityId) {
+            $resourcePath = str_replace(
+                '{entityId}',
+                ObjectSerializer::toPathValue($entityId),
+                $resourcePath
+            );
+        }
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem,
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = ObjectSerializer::guzzleJsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'GET',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation remoteEntityRevisionControllerGetTranslationLanguages.
      *
      * @param  string $id id (required)
@@ -53227,6 +55546,654 @@ class DefaultApi
 
         return new Request(
             'GET',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerRemove.
+     *
+     * @param  string $id id (required)
+     * @param  string $deleteFromSyncCore deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemove'] to see the possible values for this operation
+     *
+     * @return DeleteRemoteEntityResponse
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemove($id, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemove'][0])
+    {
+        [$response] = $this->remoteEntityRevisionControllerRemoveWithHttpInfo($id, $deleteFromSyncCore, $deleteFromSites, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerRemoveWithHttpInfo.
+     *
+     * @param  string $id (required)
+     * @param  string $deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemove'] to see the possible values for this operation
+     *
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemoveWithHttpInfo($id, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemove'][0])
+    {
+        $request = $this->remoteEntityRevisionControllerRemoveRequest($id, $deleteFromSyncCore, $deleteFromSites, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+            }
+
+            $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse';
+            if ('\SplFileObject' === $returnType) {
+                $content = $response->getBody(); // stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ('string' !== $returnType) {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders(),
+            ];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    break;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerRemoveAsync.
+     *
+     * @param  string $id (required)
+     * @param  string $deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemove'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemoveAsync($id, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemove'][0])
+    {
+        return $this->remoteEntityRevisionControllerRemoveAsyncWithHttpInfo($id, $deleteFromSyncCore, $deleteFromSites, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            )
+        ;
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerRemoveAsyncWithHttpInfo.
+     *
+     * @param  string $id (required)
+     * @param  string $deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemove'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemoveAsyncWithHttpInfo($id, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemove'][0])
+    {
+        $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse';
+        $request = $this->remoteEntityRevisionControllerRemoveRequest($id, $deleteFromSyncCore, $deleteFromSites, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ('\SplFileObject' === $returnType) {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('string' !== $returnType) {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            )
+        ;
+    }
+
+    /**
+     * Create request for operation 'remoteEntityRevisionControllerRemove'.
+     *
+     * @param  string $id (required)
+     * @param  string $deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemove'] to see the possible values for this operation
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemoveRequest($id, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemove'][0])
+    {
+        // verify the required parameter 'id' is set
+        if (null === $id || (is_array($id) && 0 === count($id))) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling remoteEntityRevisionControllerRemove'
+            );
+        }
+
+        $resourcePath = '/sync-core/remote-entity-revision/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $deleteFromSyncCore,
+            'deleteFromSyncCore', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $deleteFromSites,
+            'deleteFromSites', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+        // path params
+        if (null !== $id) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem,
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = ObjectSerializer::guzzleJsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'DELETE',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerRemoveForSite.
+     *
+     * @param  string $uuid uuid (required)
+     * @param  string $entityId entityId (required)
+     * @param  string $deleteFromSyncCore deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemoveForSite'] to see the possible values for this operation
+     *
+     * @return DeleteRemoteEntityResponse
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemoveForSite($uuid, $entityId, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemoveForSite'][0])
+    {
+        [$response] = $this->remoteEntityRevisionControllerRemoveForSiteWithHttpInfo($uuid, $entityId, $deleteFromSyncCore, $deleteFromSites, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerRemoveForSiteWithHttpInfo.
+     *
+     * @param  string $uuid (required)
+     * @param  string $entityId (required)
+     * @param  string $deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemoveForSite'] to see the possible values for this operation
+     *
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemoveForSiteWithHttpInfo($uuid, $entityId, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemoveForSite'][0])
+    {
+        $request = $this->remoteEntityRevisionControllerRemoveForSiteRequest($uuid, $entityId, $deleteFromSyncCore, $deleteFromSites, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+            }
+
+            $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse';
+            if ('\SplFileObject' === $returnType) {
+                $content = $response->getBody(); // stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ('string' !== $returnType) {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders(),
+            ];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    break;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerRemoveForSiteAsync.
+     *
+     * @param  string $uuid (required)
+     * @param  string $entityId (required)
+     * @param  string $deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemoveForSite'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemoveForSiteAsync($uuid, $entityId, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemoveForSite'][0])
+    {
+        return $this->remoteEntityRevisionControllerRemoveForSiteAsyncWithHttpInfo($uuid, $entityId, $deleteFromSyncCore, $deleteFromSites, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            )
+        ;
+    }
+
+    /**
+     * Operation remoteEntityRevisionControllerRemoveForSiteAsyncWithHttpInfo.
+     *
+     * @param  string $uuid (required)
+     * @param  string $entityId (required)
+     * @param  string $deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemoveForSite'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemoveForSiteAsyncWithHttpInfo($uuid, $entityId, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemoveForSite'][0])
+    {
+        $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\DeleteRemoteEntityResponse';
+        $request = $this->remoteEntityRevisionControllerRemoveForSiteRequest($uuid, $entityId, $deleteFromSyncCore, $deleteFromSites, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ('\SplFileObject' === $returnType) {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('string' !== $returnType) {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            )
+        ;
+    }
+
+    /**
+     * Create request for operation 'remoteEntityRevisionControllerRemoveForSite'.
+     *
+     * @param  string $uuid (required)
+     * @param  string $entityId (required)
+     * @param  string $deleteFromSyncCore (optional)
+     * @param  string $deleteFromSites (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['remoteEntityRevisionControllerRemoveForSite'] to see the possible values for this operation
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function remoteEntityRevisionControllerRemoveForSiteRequest($uuid, $entityId, $deleteFromSyncCore = null, $deleteFromSites = null, string $contentType = self::contentTypes['remoteEntityRevisionControllerRemoveForSite'][0])
+    {
+        // verify the required parameter 'uuid' is set
+        if (null === $uuid || (is_array($uuid) && 0 === count($uuid))) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $uuid when calling remoteEntityRevisionControllerRemoveForSite'
+            );
+        }
+
+        // verify the required parameter 'entityId' is set
+        if (null === $entityId || (is_array($entityId) && 0 === count($entityId))) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $entityId when calling remoteEntityRevisionControllerRemoveForSite'
+            );
+        }
+
+        $resourcePath = '/sync-core/remote-entity-revision/site/{uuid}/entity/{entityId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $deleteFromSyncCore,
+            'deleteFromSyncCore', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $deleteFromSites,
+            'deleteFromSites', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+        // path params
+        if (null !== $uuid) {
+            $resourcePath = str_replace(
+                '{uuid}',
+                ObjectSerializer::toPathValue($uuid),
+                $resourcePath
+            );
+        }
+        // path params
+        if (null !== $entityId) {
+            $resourcePath = str_replace(
+                '{entityId}',
+                ObjectSerializer::toPathValue($entityId),
+                $resourcePath
+            );
+        }
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem,
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = ObjectSerializer::guzzleJsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'DELETE',
             $operationHost.$resourcePath.($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -61784,6 +64751,467 @@ class DefaultApi
     }
 
     /**
+     * Operation syndicatedContentControllerList.
+     *
+     * @param  string $includeProperties includeProperties (optional)
+     * @param  string $siteUuid siteUuid (optional)
+     * @param  string $existsLocally existsLocally (optional)
+     * @param  string $deletedLocally deletedLocally (optional)
+     * @param  string $deleted deleted (optional)
+     * @param  string $sourceSiteId sourceSiteId (optional)
+     * @param  string $entityTypeMachineNames entityTypeMachineNames (optional)
+     * @param  string $entityTypeNamespaceMachineNames entityTypeNamespaceMachineNames (optional)
+     * @param  string $publishedLatest publishedLatest (optional)
+     * @param  string $publishedEarliest publishedEarliest (optional)
+     * @param  string $poolMachineNames poolMachineNames (optional)
+     * @param  string $itemsPerPage itemsPerPage (optional)
+     * @param  string $page page (optional)
+     * @param  string $search search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicatedContentControllerList'] to see the possible values for this operation
+     *
+     * @return PreviewsListResponse
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function syndicatedContentControllerList($includeProperties = null, $siteUuid = null, $existsLocally = null, $deletedLocally = null, $deleted = null, $sourceSiteId = null, $entityTypeMachineNames = null, $entityTypeNamespaceMachineNames = null, $publishedLatest = null, $publishedEarliest = null, $poolMachineNames = null, $itemsPerPage = null, $page = null, $search = null, string $contentType = self::contentTypes['syndicatedContentControllerList'][0])
+    {
+        [$response] = $this->syndicatedContentControllerListWithHttpInfo($includeProperties, $siteUuid, $existsLocally, $deletedLocally, $deleted, $sourceSiteId, $entityTypeMachineNames, $entityTypeNamespaceMachineNames, $publishedLatest, $publishedEarliest, $poolMachineNames, $itemsPerPage, $page, $search, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation syndicatedContentControllerListWithHttpInfo.
+     *
+     * @param  string $includeProperties (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $existsLocally (optional)
+     * @param  string $deletedLocally (optional)
+     * @param  string $deleted (optional)
+     * @param  string $sourceSiteId (optional)
+     * @param  string $entityTypeMachineNames (optional)
+     * @param  string $entityTypeNamespaceMachineNames (optional)
+     * @param  string $publishedLatest (optional)
+     * @param  string $publishedEarliest (optional)
+     * @param  string $poolMachineNames (optional)
+     * @param  string $itemsPerPage (optional)
+     * @param  string $page (optional)
+     * @param  string $search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicatedContentControllerList'] to see the possible values for this operation
+     *
+     * @return array of \EdgeBox\SyncCore\V2\Raw\Model\PreviewsListResponse, HTTP status code, HTTP response headers (array of strings)
+     *
+     * @throws ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     */
+    public function syndicatedContentControllerListWithHttpInfo($includeProperties = null, $siteUuid = null, $existsLocally = null, $deletedLocally = null, $deleted = null, $sourceSiteId = null, $entityTypeMachineNames = null, $entityTypeNamespaceMachineNames = null, $publishedLatest = null, $publishedEarliest = null, $poolMachineNames = null, $itemsPerPage = null, $page = null, $search = null, string $contentType = self::contentTypes['syndicatedContentControllerList'][0])
+    {
+        $request = $this->syndicatedContentControllerListRequest($includeProperties, $siteUuid, $existsLocally, $deletedLocally, $deleted, $sourceSiteId, $entityTypeMachineNames, $entityTypeNamespaceMachineNames, $publishedLatest, $publishedEarliest, $poolMachineNames, $itemsPerPage, $page, $search, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\EdgeBox\SyncCore\V2\Raw\Model\PreviewsListResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\EdgeBox\SyncCore\V2\Raw\Model\PreviewsListResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\EdgeBox\SyncCore\V2\Raw\Model\PreviewsListResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+            }
+
+            $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\PreviewsListResponse';
+            if ('\SplFileObject' === $returnType) {
+                $content = $response->getBody(); // stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ('string' !== $returnType) {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders(),
+            ];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\EdgeBox\SyncCore\V2\Raw\Model\PreviewsListResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    break;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation syndicatedContentControllerListAsync.
+     *
+     * @param  string $includeProperties (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $existsLocally (optional)
+     * @param  string $deletedLocally (optional)
+     * @param  string $deleted (optional)
+     * @param  string $sourceSiteId (optional)
+     * @param  string $entityTypeMachineNames (optional)
+     * @param  string $entityTypeNamespaceMachineNames (optional)
+     * @param  string $publishedLatest (optional)
+     * @param  string $publishedEarliest (optional)
+     * @param  string $poolMachineNames (optional)
+     * @param  string $itemsPerPage (optional)
+     * @param  string $page (optional)
+     * @param  string $search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicatedContentControllerList'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function syndicatedContentControllerListAsync($includeProperties = null, $siteUuid = null, $existsLocally = null, $deletedLocally = null, $deleted = null, $sourceSiteId = null, $entityTypeMachineNames = null, $entityTypeNamespaceMachineNames = null, $publishedLatest = null, $publishedEarliest = null, $poolMachineNames = null, $itemsPerPage = null, $page = null, $search = null, string $contentType = self::contentTypes['syndicatedContentControllerList'][0])
+    {
+        return $this->syndicatedContentControllerListAsyncWithHttpInfo($includeProperties, $siteUuid, $existsLocally, $deletedLocally, $deleted, $sourceSiteId, $entityTypeMachineNames, $entityTypeNamespaceMachineNames, $publishedLatest, $publishedEarliest, $poolMachineNames, $itemsPerPage, $page, $search, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            )
+        ;
+    }
+
+    /**
+     * Operation syndicatedContentControllerListAsyncWithHttpInfo.
+     *
+     * @param  string $includeProperties (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $existsLocally (optional)
+     * @param  string $deletedLocally (optional)
+     * @param  string $deleted (optional)
+     * @param  string $sourceSiteId (optional)
+     * @param  string $entityTypeMachineNames (optional)
+     * @param  string $entityTypeNamespaceMachineNames (optional)
+     * @param  string $publishedLatest (optional)
+     * @param  string $publishedEarliest (optional)
+     * @param  string $poolMachineNames (optional)
+     * @param  string $itemsPerPage (optional)
+     * @param  string $page (optional)
+     * @param  string $search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicatedContentControllerList'] to see the possible values for this operation
+     *
+     * @return PromiseInterface
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function syndicatedContentControllerListAsyncWithHttpInfo($includeProperties = null, $siteUuid = null, $existsLocally = null, $deletedLocally = null, $deleted = null, $sourceSiteId = null, $entityTypeMachineNames = null, $entityTypeNamespaceMachineNames = null, $publishedLatest = null, $publishedEarliest = null, $poolMachineNames = null, $itemsPerPage = null, $page = null, $search = null, string $contentType = self::contentTypes['syndicatedContentControllerList'][0])
+    {
+        $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\PreviewsListResponse';
+        $request = $this->syndicatedContentControllerListRequest($includeProperties, $siteUuid, $existsLocally, $deletedLocally, $deleted, $sourceSiteId, $entityTypeMachineNames, $entityTypeNamespaceMachineNames, $publishedLatest, $publishedEarliest, $poolMachineNames, $itemsPerPage, $page, $search, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ('\SplFileObject' === $returnType) {
+                        $content = $response->getBody(); // stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('string' !== $returnType) {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders(),
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            )
+        ;
+    }
+
+    /**
+     * Create request for operation 'syndicatedContentControllerList'.
+     *
+     * @param  string $includeProperties (optional)
+     * @param  string $siteUuid (optional)
+     * @param  string $existsLocally (optional)
+     * @param  string $deletedLocally (optional)
+     * @param  string $deleted (optional)
+     * @param  string $sourceSiteId (optional)
+     * @param  string $entityTypeMachineNames (optional)
+     * @param  string $entityTypeNamespaceMachineNames (optional)
+     * @param  string $publishedLatest (optional)
+     * @param  string $publishedEarliest (optional)
+     * @param  string $poolMachineNames (optional)
+     * @param  string $itemsPerPage (optional)
+     * @param  string $page (optional)
+     * @param  string $search (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicatedContentControllerList'] to see the possible values for this operation
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function syndicatedContentControllerListRequest($includeProperties = null, $siteUuid = null, $existsLocally = null, $deletedLocally = null, $deleted = null, $sourceSiteId = null, $entityTypeMachineNames = null, $entityTypeNamespaceMachineNames = null, $publishedLatest = null, $publishedEarliest = null, $poolMachineNames = null, $itemsPerPage = null, $page = null, $search = null, string $contentType = self::contentTypes['syndicatedContentControllerList'][0])
+    {
+        $resourcePath = '/sync-core/syndicated-content';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $includeProperties,
+            'includeProperties', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $siteUuid,
+            'siteUuid', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $existsLocally,
+            'existsLocally', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $deletedLocally,
+            'deletedLocally', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $deleted,
+            'deleted', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sourceSiteId,
+            'sourceSiteId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $entityTypeMachineNames,
+            'entityTypeMachineNames', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $entityTypeNamespaceMachineNames,
+            'entityTypeNamespaceMachineNames', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $publishedLatest,
+            'publishedLatest', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $publishedEarliest,
+            'publishedEarliest', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $poolMachineNames,
+            'poolMachineNames', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $itemsPerPage,
+            'itemsPerPage', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem,
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (false !== stripos($headers['Content-Type'], 'application/json')) {
+                // if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = ObjectSerializer::guzzleJsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer '.$this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'GET',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation syndicationControllerCreate.
      *
      * @param  CreateTaskDto $createTaskDto createTaskDto (required)
@@ -62967,6 +66395,8 @@ class DefaultApi
      * @param  string $groupBy groupBy (optional)
      * @param  string $page page (optional)
      * @param  string $itemsPerPage itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicationControllerList'] to see the possible values for this operation
      *
      * @return PagedSyndicationList
@@ -62974,9 +66404,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function syndicationControllerList($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
+    public function syndicationControllerList($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
     {
-        [$response] = $this->syndicationControllerListWithHttpInfo($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $contentType);
+        [$response] = $this->syndicationControllerListWithHttpInfo($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $from, $to, $contentType);
 
         return $response;
     }
@@ -63006,6 +66436,8 @@ class DefaultApi
      * @param  string $groupBy (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicationControllerList'] to see the possible values for this operation
      *
      * @return array of \EdgeBox\SyncCore\V2\Raw\Model\PagedSyndicationList, HTTP status code, HTTP response headers (array of strings)
@@ -63013,9 +66445,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function syndicationControllerListWithHttpInfo($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
+    public function syndicationControllerListWithHttpInfo($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
     {
-        $request = $this->syndicationControllerListRequest($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $contentType);
+        $request = $this->syndicationControllerListRequest($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $from, $to, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -63128,15 +66560,17 @@ class DefaultApi
      * @param  string $groupBy (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicationControllerList'] to see the possible values for this operation
      *
      * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
      */
-    public function syndicationControllerListAsync($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
+    public function syndicationControllerListAsync($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
     {
-        return $this->syndicationControllerListAsyncWithHttpInfo($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $contentType)
+        return $this->syndicationControllerListAsyncWithHttpInfo($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $from, $to, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -63170,16 +66604,18 @@ class DefaultApi
      * @param  string $groupBy (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicationControllerList'] to see the possible values for this operation
      *
      * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
      */
-    public function syndicationControllerListAsyncWithHttpInfo($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
+    public function syndicationControllerListAsyncWithHttpInfo($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
     {
         $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\PagedSyndicationList';
-        $request = $this->syndicationControllerListRequest($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $contentType);
+        $request = $this->syndicationControllerListRequest($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $from, $to, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -63244,13 +66680,15 @@ class DefaultApi
      * @param  string $groupBy (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['syndicationControllerList'] to see the possible values for this operation
      *
      * @return Request
      *
      * @throws \InvalidArgumentException
      */
-    public function syndicationControllerListRequest($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
+    public function syndicationControllerListRequest($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['syndicationControllerList'][0])
     {
         $resourcePath = '/sync-core/syndication';
         $formParams = [];
@@ -63452,6 +66890,24 @@ class DefaultApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $itemsPerPage,
             'itemsPerPage', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $from,
+            'from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $to,
+            'to', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -66309,6 +69765,8 @@ class DefaultApi
      * @param  string $groupBy groupBy (optional)
      * @param  string $page page (optional)
      * @param  string $itemsPerPage itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['taskControllerList'] to see the possible values for this operation
      *
      * @return PagedSyndicationList
@@ -66316,9 +69774,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function taskControllerList($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['taskControllerList'][0])
+    public function taskControllerList($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['taskControllerList'][0])
     {
-        [$response] = $this->taskControllerListWithHttpInfo($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $contentType);
+        [$response] = $this->taskControllerListWithHttpInfo($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $from, $to, $contentType);
 
         return $response;
     }
@@ -66348,6 +69806,8 @@ class DefaultApi
      * @param  string $groupBy (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['taskControllerList'] to see the possible values for this operation
      *
      * @return array of \EdgeBox\SyncCore\V2\Raw\Model\PagedSyndicationList, HTTP status code, HTTP response headers (array of strings)
@@ -66355,9 +69815,9 @@ class DefaultApi
      * @throws ApiException on non-2xx response
      * @throws \InvalidArgumentException
      */
-    public function taskControllerListWithHttpInfo($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['taskControllerList'][0])
+    public function taskControllerListWithHttpInfo($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['taskControllerList'][0])
     {
-        $request = $this->taskControllerListRequest($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $contentType);
+        $request = $this->taskControllerListRequest($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $from, $to, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -66470,15 +69930,17 @@ class DefaultApi
      * @param  string $groupBy (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['taskControllerList'] to see the possible values for this operation
      *
      * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
      */
-    public function taskControllerListAsync($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['taskControllerList'][0])
+    public function taskControllerListAsync($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['taskControllerList'][0])
     {
-        return $this->taskControllerListAsyncWithHttpInfo($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $contentType)
+        return $this->taskControllerListAsyncWithHttpInfo($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $from, $to, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -66512,16 +69974,18 @@ class DefaultApi
      * @param  string $groupBy (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['taskControllerList'] to see the possible values for this operation
      *
      * @return PromiseInterface
      *
      * @throws \InvalidArgumentException
      */
-    public function taskControllerListAsyncWithHttpInfo($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['taskControllerList'][0])
+    public function taskControllerListAsyncWithHttpInfo($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['taskControllerList'][0])
     {
         $returnType = '\EdgeBox\SyncCore\V2\Raw\Model\PagedSyndicationList';
-        $request = $this->taskControllerListRequest($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $contentType);
+        $request = $this->taskControllerListRequest($isCloning, $domains, $scopes, $types, $isRegularSyndication, $isUpdate, $statuses, $migrationId, $includeUsage, $sourceSyndicationId, $flowMachineNames, $flowIds, $poolMachineNames, $poolIds, $siteUuids, $siteIds, $entityRemoteUniqueIds, $entityRemoteUuids, $entityIds, $groupBy, $page, $itemsPerPage, $from, $to, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -66586,13 +70050,15 @@ class DefaultApi
      * @param  string $groupBy (optional)
      * @param  string $page (optional)
      * @param  string $itemsPerPage (optional)
+     * @param  string $from Epoch milliseconds; tasks created at or after it. (optional)
+     * @param  string $to Epoch milliseconds; tasks created at or before it. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['taskControllerList'] to see the possible values for this operation
      *
      * @return Request
      *
      * @throws \InvalidArgumentException
      */
-    public function taskControllerListRequest($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, string $contentType = self::contentTypes['taskControllerList'][0])
+    public function taskControllerListRequest($isCloning = null, $domains = null, $scopes = null, $types = null, $isRegularSyndication = null, $isUpdate = null, $statuses = null, $migrationId = null, $includeUsage = null, $sourceSyndicationId = null, $flowMachineNames = null, $flowIds = null, $poolMachineNames = null, $poolIds = null, $siteUuids = null, $siteIds = null, $entityRemoteUniqueIds = null, $entityRemoteUuids = null, $entityIds = null, $groupBy = null, $page = null, $itemsPerPage = null, $from = null, $to = null, string $contentType = self::contentTypes['taskControllerList'][0])
     {
         $resourcePath = '/sync-core/task';
         $formParams = [];
@@ -66794,6 +70260,24 @@ class DefaultApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $itemsPerPage,
             'itemsPerPage', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $from,
+            'from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $to,
+            'to', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

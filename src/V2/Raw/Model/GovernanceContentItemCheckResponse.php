@@ -63,6 +63,7 @@ class GovernanceContentItemCheckResponse implements ModelInterface, \ArrayAccess
         'healthCheckKey' => 'string',
         'averageScore' => 'float',
         'count' => 'float',
+        'failingCount' => 'float',
         'criticality' => 'string',
     ];
 
@@ -79,6 +80,7 @@ class GovernanceContentItemCheckResponse implements ModelInterface, \ArrayAccess
         'healthCheckKey' => null,
         'averageScore' => null,
         'count' => null,
+        'failingCount' => null,
         'criticality' => null,
     ];
 
@@ -91,6 +93,7 @@ class GovernanceContentItemCheckResponse implements ModelInterface, \ArrayAccess
         'healthCheckKey' => false,
         'averageScore' => false,
         'count' => false,
+        'failingCount' => true,
         'criticality' => false,
     ];
 
@@ -111,6 +114,7 @@ class GovernanceContentItemCheckResponse implements ModelInterface, \ArrayAccess
         'healthCheckKey' => 'healthCheckKey',
         'averageScore' => 'averageScore',
         'count' => 'count',
+        'failingCount' => 'failingCount',
         'criticality' => 'criticality',
     ];
 
@@ -123,6 +127,7 @@ class GovernanceContentItemCheckResponse implements ModelInterface, \ArrayAccess
         'healthCheckKey' => 'setHealthCheckKey',
         'averageScore' => 'setAverageScore',
         'count' => 'setCount',
+        'failingCount' => 'setFailingCount',
         'criticality' => 'setCriticality',
     ];
 
@@ -135,6 +140,7 @@ class GovernanceContentItemCheckResponse implements ModelInterface, \ArrayAccess
         'healthCheckKey' => 'getHealthCheckKey',
         'averageScore' => 'getAverageScore',
         'count' => 'getCount',
+        'failingCount' => 'getFailingCount',
         'criticality' => 'getCriticality',
     ];
 
@@ -156,6 +162,7 @@ class GovernanceContentItemCheckResponse implements ModelInterface, \ArrayAccess
         $this->setIfExists('healthCheckKey', $data ?? [], null);
         $this->setIfExists('averageScore', $data ?? [], null);
         $this->setIfExists('count', $data ?? [], null);
+        $this->setIfExists('failingCount', $data ?? [], null);
         $this->setIfExists('criticality', $data ?? [], null);
     }
 
@@ -362,6 +369,40 @@ class GovernanceContentItemCheckResponse implements ModelInterface, \ArrayAccess
             throw new \InvalidArgumentException('non-nullable count cannot be null');
         }
         $this->container['count'] = $count;
+
+        return $this;
+    }
+
+    /**
+     * Gets failingCount.
+     *
+     * @return null|float
+     */
+    public function getFailingCount()
+    {
+        return $this->container['failingCount'];
+    }
+
+    /**
+     * Sets failingCount.
+     *
+     * @param null|float $failingCount failingCount
+     *
+     * @return self
+     */
+    public function setFailingCount($failingCount)
+    {
+        if (is_null($failingCount)) {
+            array_push($this->openAPINullablesSetToNull, 'failingCount');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('failingCount', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['failingCount'] = $failingCount;
 
         return $this;
     }

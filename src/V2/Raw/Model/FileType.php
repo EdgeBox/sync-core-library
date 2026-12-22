@@ -74,6 +74,8 @@ class FileType
 
     public const MONITORING_PROMPT_ANSWER_EXPORT = 'monitoring-prompt.answer-export';
 
+    public const ENTITY_TYPE_SOURCE = 'entity-type.source';
+
     /**
      * Gets allowable values of the enum.
      *
@@ -97,6 +99,7 @@ class FileType
             self::MONITORING_PROMPT_RAW,
             self::MONITORING_PROMPT_PARSED,
             self::MONITORING_PROMPT_ANSWER_EXPORT,
+            self::ENTITY_TYPE_SOURCE,
         ];
     }
 }
