@@ -101,6 +101,36 @@ interface IPushSingle
     public function setSourceDeepLink(string $value, $language = null);
 
     /**
+     * Metadata about the entity that Content Cloud publishes on the external
+     * links of the entity's entries. Its delivery API is public, so the map
+     * must hold no personal data. Belongs to the entity, not to one of its
+     * translations; replaces the map an earlier call set, and an empty map
+     * sends none.
+     *
+     * @param array<string, string> $metadata
+     *
+     * @return $this
+     *
+     * @throws \InvalidArgumentException when a value is not a string
+     */
+    public function setPublicMetadata(array $metadata);
+
+    /**
+     * Metadata about the entity that reaches Content Cloud only through a
+     * project link whose entry settings turn exportPrivateLinkInformation on;
+     * Sync Core answers it to no one. Belongs to the entity, not to one of its
+     * translations; replaces the map an earlier call set, and an empty map
+     * sends none.
+     *
+     * @param array<string, string> $metadata
+     *
+     * @return $this
+     *
+     * @throws \InvalidArgumentException when a value is not a string
+     */
+    public function setPrivateMetadata(array $metadata);
+
+    /**
      * @param null|string $language
      *
      * @return null|mixed

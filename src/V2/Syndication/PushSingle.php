@@ -485,6 +485,52 @@ class PushSingle extends SerializableWithSyncCoreReference implements IPushSingl
         return $this;
     }
 
+    /**
+     * Metadata about the entity that Content Cloud publishes on the external
+     * links of the entity's entries. Its delivery API is public, so the map
+     * must hold no personal data. Belongs to the entity, not to one of its
+     * translations; replaces the map an earlier call set, and an empty map
+     * sends none.
+     *
+     * @param array<string, string> $metadata
+     *
+     * @return $this
+     *
+     * @throws \InvalidArgumentException when a value is not a string
+     */
+    public function setPublicMetadata(array $metadata)
+    {
+        $map = self::metadataMap($metadata);
+        if (null !== $map || null !== $this->dto->getPublicMetadata()) {
+            $this->dto->setPublicMetadata($map);
+        }
+
+        return $this;
+    }
+
+    /**
+     * Metadata about the entity that reaches Content Cloud only through a
+     * project link whose entry settings turn exportPrivateLinkInformation on;
+     * Sync Core answers it to no one. Belongs to the entity, not to one of its
+     * translations; replaces the map an earlier call set, and an empty map
+     * sends none.
+     *
+     * @param array<string, string> $metadata
+     *
+     * @return $this
+     *
+     * @throws \InvalidArgumentException when a value is not a string
+     */
+    public function setPrivateMetadata(array $metadata)
+    {
+        $map = self::metadataMap($metadata);
+        if (null !== $map || null !== $this->dto->getPrivateMetadata()) {
+            $this->dto->setPrivateMetadata($map);
+        }
+
+        return $this;
+    }
+
     public function getProperty(string $name, $language = null)
     {
         $dto = $language ? $this->getTranslation($language) : $this->dto;
@@ -645,5 +691,31 @@ class PushSingle extends SerializableWithSyncCoreReference implements IPushSingl
         $this->dto->setTranslations(array_values($this->translations));
 
         return $translation;
+    }
+
+    /**
+     * The map is sent as an object rather than an array, so that a map whose
+     * keys PHP turned into consecutive integers is still a JSON object. An
+     * empty map is no map.
+     *
+     * @param array<array-key, mixed> $metadata
+     *
+     * @throws \InvalidArgumentException when a value is not a string
+     */
+    protected static function metadataMap(array $metadata): ?\stdClass
+    {
+        if (!$metadata) {
+            return null;
+        }
+
+        $map = new \stdClass();
+        foreach ($metadata as $key => $value) {
+            if (!is_string($value)) {
+                throw new \InvalidArgumentException("The metadata value for \"{$key}\" must be a string, ".get_debug_type($value).' given.');
+            }
+            $map->{(string) $key} = $value;
+        }
+
+        return $map;
     }
 }
