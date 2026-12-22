@@ -66,6 +66,7 @@ class RemoteEntityTypeEntity implements ModelInterface, \ArrayAccess, \JsonSeria
         'machineName' => 'string',
         'customer' => '\EdgeBox\SyncCore\V2\Raw\Model\RuntimeRemoteEntityDependencyWithDependenciesEntity',
         'project' => '\EdgeBox\SyncCore\V2\Raw\Model\RuntimeRemoteEntityDependencyWithDependenciesEntity',
+        'openApiOperations' => 'OpenApiOperationMapping',
         'id' => 'string',
         'createdAt' => 'float',
         'updatedAt' => 'float',
@@ -88,6 +89,7 @@ class RemoteEntityTypeEntity implements ModelInterface, \ArrayAccess, \JsonSeria
         'machineName' => null,
         'customer' => null,
         'project' => null,
+        'openApiOperations' => null,
         'id' => null,
         'createdAt' => null,
         'updatedAt' => null,
@@ -106,6 +108,7 @@ class RemoteEntityTypeEntity implements ModelInterface, \ArrayAccess, \JsonSeria
         'machineName' => false,
         'customer' => false,
         'project' => false,
+        'openApiOperations' => true,
         'id' => false,
         'createdAt' => false,
         'updatedAt' => false,
@@ -132,6 +135,7 @@ class RemoteEntityTypeEntity implements ModelInterface, \ArrayAccess, \JsonSeria
         'machineName' => 'machineName',
         'customer' => 'customer',
         'project' => 'project',
+        'openApiOperations' => 'openApiOperations',
         'id' => 'id',
         'createdAt' => 'createdAt',
         'updatedAt' => 'updatedAt',
@@ -150,6 +154,7 @@ class RemoteEntityTypeEntity implements ModelInterface, \ArrayAccess, \JsonSeria
         'machineName' => 'setMachineName',
         'customer' => 'setCustomer',
         'project' => 'setProject',
+        'openApiOperations' => 'setOpenApiOperations',
         'id' => 'setId',
         'createdAt' => 'setCreatedAt',
         'updatedAt' => 'setUpdatedAt',
@@ -168,6 +173,7 @@ class RemoteEntityTypeEntity implements ModelInterface, \ArrayAccess, \JsonSeria
         'machineName' => 'getMachineName',
         'customer' => 'getCustomer',
         'project' => 'getProject',
+        'openApiOperations' => 'getOpenApiOperations',
         'id' => 'getId',
         'createdAt' => 'getCreatedAt',
         'updatedAt' => 'getUpdatedAt',
@@ -195,6 +201,7 @@ class RemoteEntityTypeEntity implements ModelInterface, \ArrayAccess, \JsonSeria
         $this->setIfExists('machineName', $data ?? [], null);
         $this->setIfExists('customer', $data ?? [], null);
         $this->setIfExists('project', $data ?? [], null);
+        $this->setIfExists('openApiOperations', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('createdAt', $data ?? [], null);
         $this->setIfExists('updatedAt', $data ?? [], null);
@@ -500,6 +507,40 @@ class RemoteEntityTypeEntity implements ModelInterface, \ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable project cannot be null');
         }
         $this->container['project'] = $project;
+
+        return $this;
+    }
+
+    /**
+     * Gets openApiOperations.
+     *
+     * @return null|OpenApiOperationMapping
+     */
+    public function getOpenApiOperations()
+    {
+        return $this->container['openApiOperations'];
+    }
+
+    /**
+     * Sets openApiOperations.
+     *
+     * @param null|OpenApiOperationMapping $openApiOperations openApiOperations
+     *
+     * @return self
+     */
+    public function setOpenApiOperations($openApiOperations)
+    {
+        if (is_null($openApiOperations)) {
+            array_push($this->openAPINullablesSetToNull, 'openApiOperations');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('openApiOperations', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['openApiOperations'] = $openApiOperations;
 
         return $this;
     }

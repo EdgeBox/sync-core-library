@@ -73,7 +73,7 @@ class HealthCheckEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
         'name' => 'string',
         'description' => 'string',
         'issueTypes' => '\EdgeBox\SyncCore\V2\Raw\Model\DynamicRevisionReference[]',
-        'formula' => '\EdgeBox\SyncCore\V2\Raw\Model\HealthCheckEntityFormula',
+        'formula' => '\EdgeBox\SyncCore\V2\Raw\Model\ProjectLinkPropertyMappingFormula',
         'appliesWhen' => 'Formula',
         'defaultScore' => 'float',
         'defaultScoreWeight' => 'float',
@@ -848,7 +848,7 @@ class HealthCheckEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
     /**
      * Gets formula.
      *
-     * @return HealthCheckEntityFormula
+     * @return ProjectLinkPropertyMappingFormula
      */
     public function getFormula()
     {
@@ -858,7 +858,7 @@ class HealthCheckEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
     /**
      * Sets formula.
      *
-     * @param HealthCheckEntityFormula $formula formula
+     * @param ProjectLinkPropertyMappingFormula $formula formula
      *
      * @return self
      */

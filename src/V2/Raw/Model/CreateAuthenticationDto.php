@@ -93,7 +93,7 @@ class CreateAuthenticationDto implements ModelInterface, \ArrayAccess, \JsonSeri
      */
     protected static array $openAPINullables = [
         'type' => false,
-        'username' => false,
+        'username' => true,
         'password' => true,
         'sessionLifespanInSeconds' => true,
         'basicAuthUsername' => true,
@@ -275,12 +275,6 @@ class CreateAuthenticationDto implements ModelInterface, \ArrayAccess, \JsonSeri
         if (null === $this->container['type']) {
             $invalidProperties[] = "'type' can't be null";
         }
-        if (null === $this->container['username']) {
-            $invalidProperties[] = "'username' can't be null";
-        }
-        if (null === $this->container['password']) {
-            $invalidProperties[] = "'password' can't be null";
-        }
 
         return $invalidProperties;
     }
@@ -326,7 +320,7 @@ class CreateAuthenticationDto implements ModelInterface, \ArrayAccess, \JsonSeri
     /**
      * Gets username.
      *
-     * @return string
+     * @return null|string
      */
     public function getUsername()
     {
@@ -336,14 +330,21 @@ class CreateAuthenticationDto implements ModelInterface, \ArrayAccess, \JsonSeri
     /**
      * Sets username.
      *
-     * @param string $username username
+     * @param null|string $username username
      *
      * @return self
      */
     public function setUsername($username)
     {
         if (is_null($username)) {
-            throw new \InvalidArgumentException('non-nullable username cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'username');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('username', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['username'] = $username;
 
@@ -353,7 +354,7 @@ class CreateAuthenticationDto implements ModelInterface, \ArrayAccess, \JsonSeri
     /**
      * Gets password.
      *
-     * @return mixed
+     * @return null|mixed
      */
     public function getPassword()
     {
@@ -363,7 +364,7 @@ class CreateAuthenticationDto implements ModelInterface, \ArrayAccess, \JsonSeri
     /**
      * Sets password.
      *
-     * @param mixed $password password
+     * @param null|mixed $password password
      *
      * @return self
      */

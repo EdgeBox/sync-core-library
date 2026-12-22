@@ -72,6 +72,8 @@ class CreateRemoteEntityRevisionDto implements ModelInterface, \ArrayAccess, \Js
         'viewUrl' => 'string',
         'deleted' => 'bool',
         'incomplete' => 'bool',
+        'publicMetadata' => 'mixed',
+        'privateMetadata' => 'mixed',
         'embed' => '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityEmbedRootDraft[]',
         'properties' => '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityPropertyDraft[]',
         'allDependencies' => '\EdgeBox\SyncCore\V2\Raw\Model\RuntimeRemoteEntityDependencyWithDependencies[]',
@@ -112,6 +114,8 @@ class CreateRemoteEntityRevisionDto implements ModelInterface, \ArrayAccess, \Js
         'viewUrl' => null,
         'deleted' => null,
         'incomplete' => null,
+        'publicMetadata' => null,
+        'privateMetadata' => null,
         'embed' => null,
         'properties' => null,
         'allDependencies' => null,
@@ -148,6 +152,8 @@ class CreateRemoteEntityRevisionDto implements ModelInterface, \ArrayAccess, \Js
         'viewUrl' => false,
         'deleted' => true,
         'incomplete' => true,
+        'publicMetadata' => true,
+        'privateMetadata' => true,
         'embed' => true,
         'properties' => false,
         'allDependencies' => true,
@@ -192,6 +198,8 @@ class CreateRemoteEntityRevisionDto implements ModelInterface, \ArrayAccess, \Js
         'viewUrl' => 'viewUrl',
         'deleted' => 'deleted',
         'incomplete' => 'incomplete',
+        'publicMetadata' => 'publicMetadata',
+        'privateMetadata' => 'privateMetadata',
         'embed' => 'embed',
         'properties' => 'properties',
         'allDependencies' => 'allDependencies',
@@ -228,6 +236,8 @@ class CreateRemoteEntityRevisionDto implements ModelInterface, \ArrayAccess, \Js
         'viewUrl' => 'setViewUrl',
         'deleted' => 'setDeleted',
         'incomplete' => 'setIncomplete',
+        'publicMetadata' => 'setPublicMetadata',
+        'privateMetadata' => 'setPrivateMetadata',
         'embed' => 'setEmbed',
         'properties' => 'setProperties',
         'allDependencies' => 'setAllDependencies',
@@ -264,6 +274,8 @@ class CreateRemoteEntityRevisionDto implements ModelInterface, \ArrayAccess, \Js
         'viewUrl' => 'getViewUrl',
         'deleted' => 'getDeleted',
         'incomplete' => 'getIncomplete',
+        'publicMetadata' => 'getPublicMetadata',
+        'privateMetadata' => 'getPrivateMetadata',
         'embed' => 'getEmbed',
         'properties' => 'getProperties',
         'allDependencies' => 'getAllDependencies',
@@ -309,6 +321,8 @@ class CreateRemoteEntityRevisionDto implements ModelInterface, \ArrayAccess, \Js
         $this->setIfExists('viewUrl', $data ?? [], null);
         $this->setIfExists('deleted', $data ?? [], null);
         $this->setIfExists('incomplete', $data ?? [], null);
+        $this->setIfExists('publicMetadata', $data ?? [], null);
+        $this->setIfExists('privateMetadata', $data ?? [], null);
         $this->setIfExists('embed', $data ?? [], null);
         $this->setIfExists('properties', $data ?? [], null);
         $this->setIfExists('allDependencies', $data ?? [], null);
@@ -838,6 +852,74 @@ class CreateRemoteEntityRevisionDto implements ModelInterface, \ArrayAccess, \Js
             }
         }
         $this->container['incomplete'] = $incomplete;
+
+        return $this;
+    }
+
+    /**
+     * Gets publicMetadata.
+     *
+     * @return null|mixed
+     */
+    public function getPublicMetadata()
+    {
+        return $this->container['publicMetadata'];
+    }
+
+    /**
+     * Sets publicMetadata.
+     *
+     * @param null|mixed $publicMetadata publicMetadata
+     *
+     * @return self
+     */
+    public function setPublicMetadata($publicMetadata)
+    {
+        if (is_null($publicMetadata)) {
+            array_push($this->openAPINullablesSetToNull, 'publicMetadata');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('publicMetadata', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['publicMetadata'] = $publicMetadata;
+
+        return $this;
+    }
+
+    /**
+     * Gets privateMetadata.
+     *
+     * @return null|mixed
+     */
+    public function getPrivateMetadata()
+    {
+        return $this->container['privateMetadata'];
+    }
+
+    /**
+     * Sets privateMetadata.
+     *
+     * @param null|mixed $privateMetadata privateMetadata
+     *
+     * @return self
+     */
+    public function setPrivateMetadata($privateMetadata)
+    {
+        if (is_null($privateMetadata)) {
+            array_push($this->openAPINullablesSetToNull, 'privateMetadata');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('privateMetadata', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['privateMetadata'] = $privateMetadata;
 
         return $this;
     }

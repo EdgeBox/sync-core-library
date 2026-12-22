@@ -75,6 +75,7 @@ class ProjectLinkEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
         'targetAppType' => 'SiteApplicationType',
         'targetPoolMachineName' => 'string',
         'transformerSettings' => 'TransformerSettings',
+        'fieldMappings' => '\EdgeBox\SyncCore\V2\Raw\Model\ProjectLinkFieldMapping[]',
         'id' => 'string',
         'createdAt' => 'float',
         'updatedAt' => 'float',
@@ -106,6 +107,7 @@ class ProjectLinkEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
         'targetAppType' => null,
         'targetPoolMachineName' => null,
         'transformerSettings' => null,
+        'fieldMappings' => null,
         'id' => null,
         'createdAt' => null,
         'updatedAt' => null,
@@ -133,6 +135,7 @@ class ProjectLinkEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
         'targetAppType' => false,
         'targetPoolMachineName' => false,
         'transformerSettings' => true,
+        'fieldMappings' => true,
         'id' => false,
         'createdAt' => false,
         'updatedAt' => false,
@@ -168,6 +171,7 @@ class ProjectLinkEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
         'targetAppType' => 'targetAppType',
         'targetPoolMachineName' => 'targetPoolMachineName',
         'transformerSettings' => 'transformerSettings',
+        'fieldMappings' => 'fieldMappings',
         'id' => 'id',
         'createdAt' => 'createdAt',
         'updatedAt' => 'updatedAt',
@@ -195,6 +199,7 @@ class ProjectLinkEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
         'targetAppType' => 'setTargetAppType',
         'targetPoolMachineName' => 'setTargetPoolMachineName',
         'transformerSettings' => 'setTransformerSettings',
+        'fieldMappings' => 'setFieldMappings',
         'id' => 'setId',
         'createdAt' => 'setCreatedAt',
         'updatedAt' => 'setUpdatedAt',
@@ -222,6 +227,7 @@ class ProjectLinkEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
         'targetAppType' => 'getTargetAppType',
         'targetPoolMachineName' => 'getTargetPoolMachineName',
         'transformerSettings' => 'getTransformerSettings',
+        'fieldMappings' => 'getFieldMappings',
         'id' => 'getId',
         'createdAt' => 'getCreatedAt',
         'updatedAt' => 'getUpdatedAt',
@@ -258,6 +264,7 @@ class ProjectLinkEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
         $this->setIfExists('targetAppType', $data ?? [], null);
         $this->setIfExists('targetPoolMachineName', $data ?? [], null);
         $this->setIfExists('transformerSettings', $data ?? [], null);
+        $this->setIfExists('fieldMappings', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('createdAt', $data ?? [], null);
         $this->setIfExists('updatedAt', $data ?? [], null);
@@ -837,6 +844,40 @@ class ProjectLinkEntity implements ModelInterface, \ArrayAccess, \JsonSerializab
             }
         }
         $this->container['transformerSettings'] = $transformerSettings;
+
+        return $this;
+    }
+
+    /**
+     * Gets fieldMappings.
+     *
+     * @return null|ProjectLinkFieldMapping[]
+     */
+    public function getFieldMappings()
+    {
+        return $this->container['fieldMappings'];
+    }
+
+    /**
+     * Sets fieldMappings.
+     *
+     * @param null|ProjectLinkFieldMapping[] $fieldMappings fieldMappings
+     *
+     * @return self
+     */
+    public function setFieldMappings($fieldMappings)
+    {
+        if (is_null($fieldMappings)) {
+            array_push($this->openAPINullablesSetToNull, 'fieldMappings');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('fieldMappings', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['fieldMappings'] = $fieldMappings;
 
         return $this;
     }

@@ -62,6 +62,7 @@ class TransformerEntrySettings implements ModelInterface, \ArrayAccess, \JsonSer
     protected static $openAPITypes = [
         'includeDrafts' => 'bool',
         'enforcePublishedState' => 'bool',
+        'exportPrivateLinkInformation' => 'bool',
     ];
 
     /**
@@ -76,6 +77,7 @@ class TransformerEntrySettings implements ModelInterface, \ArrayAccess, \JsonSer
     protected static $openAPIFormats = [
         'includeDrafts' => null,
         'enforcePublishedState' => null,
+        'exportPrivateLinkInformation' => null,
     ];
 
     /**
@@ -86,6 +88,7 @@ class TransformerEntrySettings implements ModelInterface, \ArrayAccess, \JsonSer
     protected static array $openAPINullables = [
         'includeDrafts' => true,
         'enforcePublishedState' => true,
+        'exportPrivateLinkInformation' => true,
     ];
 
     /**
@@ -104,6 +107,7 @@ class TransformerEntrySettings implements ModelInterface, \ArrayAccess, \JsonSer
     protected static $attributeMap = [
         'includeDrafts' => 'includeDrafts',
         'enforcePublishedState' => 'enforcePublishedState',
+        'exportPrivateLinkInformation' => 'exportPrivateLinkInformation',
     ];
 
     /**
@@ -114,6 +118,7 @@ class TransformerEntrySettings implements ModelInterface, \ArrayAccess, \JsonSer
     protected static $setters = [
         'includeDrafts' => 'setIncludeDrafts',
         'enforcePublishedState' => 'setEnforcePublishedState',
+        'exportPrivateLinkInformation' => 'setExportPrivateLinkInformation',
     ];
 
     /**
@@ -124,6 +129,7 @@ class TransformerEntrySettings implements ModelInterface, \ArrayAccess, \JsonSer
     protected static $getters = [
         'includeDrafts' => 'getIncludeDrafts',
         'enforcePublishedState' => 'getEnforcePublishedState',
+        'exportPrivateLinkInformation' => 'getExportPrivateLinkInformation',
     ];
 
     /**
@@ -143,6 +149,7 @@ class TransformerEntrySettings implements ModelInterface, \ArrayAccess, \JsonSer
     {
         $this->setIfExists('includeDrafts', $data ?? [], null);
         $this->setIfExists('enforcePublishedState', $data ?? [], null);
+        $this->setIfExists('exportPrivateLinkInformation', $data ?? [], null);
     }
 
     /**
@@ -320,6 +327,40 @@ class TransformerEntrySettings implements ModelInterface, \ArrayAccess, \JsonSer
             }
         }
         $this->container['enforcePublishedState'] = $enforcePublishedState;
+
+        return $this;
+    }
+
+    /**
+     * Gets exportPrivateLinkInformation.
+     *
+     * @return null|bool
+     */
+    public function getExportPrivateLinkInformation()
+    {
+        return $this->container['exportPrivateLinkInformation'];
+    }
+
+    /**
+     * Sets exportPrivateLinkInformation.
+     *
+     * @param null|bool $exportPrivateLinkInformation exportPrivateLinkInformation
+     *
+     * @return self
+     */
+    public function setExportPrivateLinkInformation($exportPrivateLinkInformation)
+    {
+        if (is_null($exportPrivateLinkInformation)) {
+            array_push($this->openAPINullablesSetToNull, 'exportPrivateLinkInformation');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('exportPrivateLinkInformation', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['exportPrivateLinkInformation'] = $exportPrivateLinkInformation;
 
         return $this;
     }

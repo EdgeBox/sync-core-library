@@ -56,6 +56,8 @@ class SiteApplicationType
 
     public const WEBSITE = 'website';
 
+    public const OPEN_API = 'open-api';
+
     /**
      * Gets allowable values of the enum.
      *
@@ -70,6 +72,7 @@ class SiteApplicationType
             self::CONTENT_CLOUD,
             self::PANTHEON_PUBLISHER,
             self::WEBSITE,
+            self::OPEN_API,
         ];
     }
 }

@@ -62,6 +62,8 @@ class TaskType
 
     public const DELETE_EMBEDDED_ENTITY = 'delete-embedded-entity';
 
+    public const PROJECT_LINK_ENTITY = 'project-link.entity';
+
     public const RETRIEVE_CONFIG = 'retrieve-config';
 
     public const TRIGGER_WEBHOOK = 'trigger-webhook';
@@ -113,6 +115,7 @@ class TaskType
             self::PUSH_ENTITY,
             self::DELETE_ENTITY,
             self::DELETE_EMBEDDED_ENTITY,
+            self::PROJECT_LINK_ENTITY,
             self::RETRIEVE_CONFIG,
             self::TRIGGER_WEBHOOK,
             self::SITEMAP_REQUEST,

@@ -77,6 +77,7 @@ class ProjectEntity implements ModelInterface, \ArrayAccess, \JsonSerializable
         'crawling' => 'ExtendedProjectCrawlingSettings',
         'ai' => 'ProjectAiSettings',
         'promptCoverage' => 'ProjectPromptCoverage',
+        'openApi' => 'ProjectOpenApiSettings',
         'id' => 'string',
         'createdAt' => 'float',
         'updatedAt' => 'float',
@@ -116,6 +117,7 @@ class ProjectEntity implements ModelInterface, \ArrayAccess, \JsonSerializable
         'crawling' => null,
         'ai' => null,
         'promptCoverage' => null,
+        'openApi' => null,
         'id' => null,
         'createdAt' => null,
         'updatedAt' => null,
@@ -151,6 +153,7 @@ class ProjectEntity implements ModelInterface, \ArrayAccess, \JsonSerializable
         'crawling' => true,
         'ai' => true,
         'promptCoverage' => true,
+        'openApi' => true,
         'id' => false,
         'createdAt' => false,
         'updatedAt' => false,
@@ -194,6 +197,7 @@ class ProjectEntity implements ModelInterface, \ArrayAccess, \JsonSerializable
         'crawling' => 'crawling',
         'ai' => 'ai',
         'promptCoverage' => 'promptCoverage',
+        'openApi' => 'openApi',
         'id' => 'id',
         'createdAt' => 'createdAt',
         'updatedAt' => 'updatedAt',
@@ -229,6 +233,7 @@ class ProjectEntity implements ModelInterface, \ArrayAccess, \JsonSerializable
         'crawling' => 'setCrawling',
         'ai' => 'setAi',
         'promptCoverage' => 'setPromptCoverage',
+        'openApi' => 'setOpenApi',
         'id' => 'setId',
         'createdAt' => 'setCreatedAt',
         'updatedAt' => 'setUpdatedAt',
@@ -264,6 +269,7 @@ class ProjectEntity implements ModelInterface, \ArrayAccess, \JsonSerializable
         'crawling' => 'getCrawling',
         'ai' => 'getAi',
         'promptCoverage' => 'getPromptCoverage',
+        'openApi' => 'getOpenApi',
         'id' => 'getId',
         'createdAt' => 'getCreatedAt',
         'updatedAt' => 'getUpdatedAt',
@@ -308,6 +314,7 @@ class ProjectEntity implements ModelInterface, \ArrayAccess, \JsonSerializable
         $this->setIfExists('crawling', $data ?? [], null);
         $this->setIfExists('ai', $data ?? [], null);
         $this->setIfExists('promptCoverage', $data ?? [], null);
+        $this->setIfExists('openApi', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('createdAt', $data ?? [], null);
         $this->setIfExists('updatedAt', $data ?? [], null);
@@ -997,6 +1004,40 @@ class ProjectEntity implements ModelInterface, \ArrayAccess, \JsonSerializable
             }
         }
         $this->container['promptCoverage'] = $promptCoverage;
+
+        return $this;
+    }
+
+    /**
+     * Gets openApi.
+     *
+     * @return null|ProjectOpenApiSettings
+     */
+    public function getOpenApi()
+    {
+        return $this->container['openApi'];
+    }
+
+    /**
+     * Sets openApi.
+     *
+     * @param null|ProjectOpenApiSettings $openApi openApi
+     *
+     * @return self
+     */
+    public function setOpenApi($openApi)
+    {
+        if (is_null($openApi)) {
+            array_push($this->openAPINullablesSetToNull, 'openApi');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('openApi', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['openApi'] = $openApi;
 
         return $this;
     }

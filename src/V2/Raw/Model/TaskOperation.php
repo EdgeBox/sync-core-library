@@ -83,6 +83,8 @@ class TaskOperation implements ModelInterface, \ArrayAccess, \JsonSerializable
         'traceRequestDetails' => 'DynamicReference',
         'updateCount' => 'float',
         'ignoreCount' => 'float',
+        'attemptStartedAt' => 'object',
+        'claimedAt' => 'object',
         'extractionType' => 'ContentExtractionType',
     ];
 
@@ -119,6 +121,8 @@ class TaskOperation implements ModelInterface, \ArrayAccess, \JsonSerializable
         'traceRequestDetails' => null,
         'updateCount' => null,
         'ignoreCount' => null,
+        'attemptStartedAt' => null,
+        'claimedAt' => null,
         'extractionType' => null,
     ];
 
@@ -151,6 +155,8 @@ class TaskOperation implements ModelInterface, \ArrayAccess, \JsonSerializable
         'traceRequestDetails' => true,
         'updateCount' => true,
         'ignoreCount' => true,
+        'attemptStartedAt' => true,
+        'claimedAt' => true,
         'extractionType' => true,
     ];
 
@@ -191,6 +197,8 @@ class TaskOperation implements ModelInterface, \ArrayAccess, \JsonSerializable
         'traceRequestDetails' => 'traceRequestDetails',
         'updateCount' => 'updateCount',
         'ignoreCount' => 'ignoreCount',
+        'attemptStartedAt' => 'attemptStartedAt',
+        'claimedAt' => 'claimedAt',
         'extractionType' => 'extractionType',
     ];
 
@@ -223,6 +231,8 @@ class TaskOperation implements ModelInterface, \ArrayAccess, \JsonSerializable
         'traceRequestDetails' => 'setTraceRequestDetails',
         'updateCount' => 'setUpdateCount',
         'ignoreCount' => 'setIgnoreCount',
+        'attemptStartedAt' => 'setAttemptStartedAt',
+        'claimedAt' => 'setClaimedAt',
         'extractionType' => 'setExtractionType',
     ];
 
@@ -255,6 +265,8 @@ class TaskOperation implements ModelInterface, \ArrayAccess, \JsonSerializable
         'traceRequestDetails' => 'getTraceRequestDetails',
         'updateCount' => 'getUpdateCount',
         'ignoreCount' => 'getIgnoreCount',
+        'attemptStartedAt' => 'getAttemptStartedAt',
+        'claimedAt' => 'getClaimedAt',
         'extractionType' => 'getExtractionType',
     ];
 
@@ -296,6 +308,8 @@ class TaskOperation implements ModelInterface, \ArrayAccess, \JsonSerializable
         $this->setIfExists('traceRequestDetails', $data ?? [], null);
         $this->setIfExists('updateCount', $data ?? [], null);
         $this->setIfExists('ignoreCount', $data ?? [], null);
+        $this->setIfExists('attemptStartedAt', $data ?? [], null);
+        $this->setIfExists('claimedAt', $data ?? [], null);
         $this->setIfExists('extractionType', $data ?? [], null);
     }
 
@@ -1183,6 +1197,74 @@ class TaskOperation implements ModelInterface, \ArrayAccess, \JsonSerializable
             }
         }
         $this->container['ignoreCount'] = $ignoreCount;
+
+        return $this;
+    }
+
+    /**
+     * Gets attemptStartedAt.
+     *
+     * @return null|object
+     */
+    public function getAttemptStartedAt()
+    {
+        return $this->container['attemptStartedAt'];
+    }
+
+    /**
+     * Sets attemptStartedAt.
+     *
+     * @param null|object $attemptStartedAt attemptStartedAt
+     *
+     * @return self
+     */
+    public function setAttemptStartedAt($attemptStartedAt)
+    {
+        if (is_null($attemptStartedAt)) {
+            array_push($this->openAPINullablesSetToNull, 'attemptStartedAt');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('attemptStartedAt', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['attemptStartedAt'] = $attemptStartedAt;
+
+        return $this;
+    }
+
+    /**
+     * Gets claimedAt.
+     *
+     * @return null|object
+     */
+    public function getClaimedAt()
+    {
+        return $this->container['claimedAt'];
+    }
+
+    /**
+     * Sets claimedAt.
+     *
+     * @param null|object $claimedAt claimedAt
+     *
+     * @return self
+     */
+    public function setClaimedAt($claimedAt)
+    {
+        if (is_null($claimedAt)) {
+            array_push($this->openAPINullablesSetToNull, 'claimedAt');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('claimedAt', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['claimedAt'] = $claimedAt;
 
         return $this;
     }

@@ -72,6 +72,7 @@ class RemoteEntityRevisionEntity implements ModelInterface, \ArrayAccess, \JsonS
         'viewUrl' => 'string',
         'deleted' => 'bool',
         'incomplete' => 'bool',
+        'publicMetadata' => 'mixed',
         'embed' => '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityRootEmbed[]',
         'properties' => '\EdgeBox\SyncCore\V2\Raw\Model\RemoteEntityProperty[]',
         'allDependencies' => '\EdgeBox\SyncCore\V2\Raw\Model\RuntimeRemoteEntityDependencyWithDependencies[]',
@@ -114,6 +115,7 @@ class RemoteEntityRevisionEntity implements ModelInterface, \ArrayAccess, \JsonS
         'viewUrl' => null,
         'deleted' => null,
         'incomplete' => null,
+        'publicMetadata' => null,
         'embed' => null,
         'properties' => null,
         'allDependencies' => null,
@@ -152,6 +154,7 @@ class RemoteEntityRevisionEntity implements ModelInterface, \ArrayAccess, \JsonS
         'viewUrl' => false,
         'deleted' => true,
         'incomplete' => true,
+        'publicMetadata' => true,
         'embed' => true,
         'properties' => false,
         'allDependencies' => true,
@@ -198,6 +201,7 @@ class RemoteEntityRevisionEntity implements ModelInterface, \ArrayAccess, \JsonS
         'viewUrl' => 'viewUrl',
         'deleted' => 'deleted',
         'incomplete' => 'incomplete',
+        'publicMetadata' => 'publicMetadata',
         'embed' => 'embed',
         'properties' => 'properties',
         'allDependencies' => 'allDependencies',
@@ -236,6 +240,7 @@ class RemoteEntityRevisionEntity implements ModelInterface, \ArrayAccess, \JsonS
         'viewUrl' => 'setViewUrl',
         'deleted' => 'setDeleted',
         'incomplete' => 'setIncomplete',
+        'publicMetadata' => 'setPublicMetadata',
         'embed' => 'setEmbed',
         'properties' => 'setProperties',
         'allDependencies' => 'setAllDependencies',
@@ -274,6 +279,7 @@ class RemoteEntityRevisionEntity implements ModelInterface, \ArrayAccess, \JsonS
         'viewUrl' => 'getViewUrl',
         'deleted' => 'getDeleted',
         'incomplete' => 'getIncomplete',
+        'publicMetadata' => 'getPublicMetadata',
         'embed' => 'getEmbed',
         'properties' => 'getProperties',
         'allDependencies' => 'getAllDependencies',
@@ -321,6 +327,7 @@ class RemoteEntityRevisionEntity implements ModelInterface, \ArrayAccess, \JsonS
         $this->setIfExists('viewUrl', $data ?? [], null);
         $this->setIfExists('deleted', $data ?? [], null);
         $this->setIfExists('incomplete', $data ?? [], null);
+        $this->setIfExists('publicMetadata', $data ?? [], null);
         $this->setIfExists('embed', $data ?? [], null);
         $this->setIfExists('properties', $data ?? [], null);
         $this->setIfExists('allDependencies', $data ?? [], null);
@@ -873,6 +880,40 @@ class RemoteEntityRevisionEntity implements ModelInterface, \ArrayAccess, \JsonS
             }
         }
         $this->container['incomplete'] = $incomplete;
+
+        return $this;
+    }
+
+    /**
+     * Gets publicMetadata.
+     *
+     * @return null|mixed
+     */
+    public function getPublicMetadata()
+    {
+        return $this->container['publicMetadata'];
+    }
+
+    /**
+     * Sets publicMetadata.
+     *
+     * @param null|mixed $publicMetadata publicMetadata
+     *
+     * @return self
+     */
+    public function setPublicMetadata($publicMetadata)
+    {
+        if (is_null($publicMetadata)) {
+            array_push($this->openAPINullablesSetToNull, 'publicMetadata');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('publicMetadata', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['publicMetadata'] = $publicMetadata;
 
         return $this;
     }

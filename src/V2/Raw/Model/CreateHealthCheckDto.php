@@ -68,7 +68,7 @@ class CreateHealthCheckDto implements ModelInterface, \ArrayAccess, \JsonSeriali
         'name' => 'string',
         'description' => 'string',
         'issueTypes' => '\EdgeBox\SyncCore\V2\Raw\Model\DynamicRevisionReference[]',
-        'formula' => '\EdgeBox\SyncCore\V2\Raw\Model\HealthCheckEntityFormula',
+        'formula' => '\EdgeBox\SyncCore\V2\Raw\Model\ProjectLinkPropertyMappingFormula',
         'appliesWhen' => 'Formula',
         'defaultScore' => 'float',
         'runOrder' => 'float',
@@ -604,7 +604,7 @@ class CreateHealthCheckDto implements ModelInterface, \ArrayAccess, \JsonSeriali
     /**
      * Gets formula.
      *
-     * @return HealthCheckEntityFormula
+     * @return ProjectLinkPropertyMappingFormula
      */
     public function getFormula()
     {
@@ -614,7 +614,7 @@ class CreateHealthCheckDto implements ModelInterface, \ArrayAccess, \JsonSeriali
     /**
      * Sets formula.
      *
-     * @param HealthCheckEntityFormula $formula formula
+     * @param ProjectLinkPropertyMappingFormula $formula formula
      *
      * @return self
      */

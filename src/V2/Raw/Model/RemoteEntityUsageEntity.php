@@ -74,6 +74,7 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
         'slowestUpdateDuration' => 'float',
         'slowestUpdateDate' => 'float',
         'traceNext' => 'bool',
+        'linkedSource' => 'SyncCoreRemoteEntityUsageLinkedSource',
         'customer' => '\EdgeBox\SyncCore\V2\Raw\Model\RuntimeRemoteEntityDependencyWithDependenciesEntity',
         'project' => '\EdgeBox\SyncCore\V2\Raw\Model\RuntimeRemoteEntityDependencyWithDependenciesEntity',
         'pools' => '\EdgeBox\SyncCore\V2\Raw\Model\DynamicReference[]',
@@ -107,6 +108,7 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
         'slowestUpdateDuration' => null,
         'slowestUpdateDate' => null,
         'traceNext' => null,
+        'linkedSource' => null,
         'customer' => null,
         'project' => null,
         'pools' => null,
@@ -129,13 +131,14 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
         'translations' => false,
         'poolMachineNames' => false,
         'entityType' => false,
-        'remoteUuid' => false,
+        'remoteUuid' => true,
         'remoteUniqueId' => true,
         'lastPush' => true,
         'lastPull' => true,
         'slowestUpdateDuration' => true,
         'slowestUpdateDate' => true,
         'traceNext' => true,
+        'linkedSource' => true,
         'customer' => false,
         'project' => false,
         'pools' => false,
@@ -173,6 +176,7 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
         'slowestUpdateDuration' => 'slowestUpdateDuration',
         'slowestUpdateDate' => 'slowestUpdateDate',
         'traceNext' => 'traceNext',
+        'linkedSource' => 'linkedSource',
         'customer' => 'customer',
         'project' => 'project',
         'pools' => 'pools',
@@ -202,6 +206,7 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
         'slowestUpdateDuration' => 'setSlowestUpdateDuration',
         'slowestUpdateDate' => 'setSlowestUpdateDate',
         'traceNext' => 'setTraceNext',
+        'linkedSource' => 'setLinkedSource',
         'customer' => 'setCustomer',
         'project' => 'setProject',
         'pools' => 'setPools',
@@ -231,6 +236,7 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
         'slowestUpdateDuration' => 'getSlowestUpdateDuration',
         'slowestUpdateDate' => 'getSlowestUpdateDate',
         'traceNext' => 'getTraceNext',
+        'linkedSource' => 'getLinkedSource',
         'customer' => 'getCustomer',
         'project' => 'getProject',
         'pools' => 'getPools',
@@ -269,6 +275,7 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
         $this->setIfExists('slowestUpdateDuration', $data ?? [], null);
         $this->setIfExists('slowestUpdateDate', $data ?? [], null);
         $this->setIfExists('traceNext', $data ?? [], null);
+        $this->setIfExists('linkedSource', $data ?? [], null);
         $this->setIfExists('customer', $data ?? [], null);
         $this->setIfExists('project', $data ?? [], null);
         $this->setIfExists('pools', $data ?? [], null);
@@ -397,9 +404,6 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
         }
         if (null === $this->container['entityType']) {
             $invalidProperties[] = "'entityType' can't be null";
-        }
-        if (null === $this->container['remoteUuid']) {
-            $invalidProperties[] = "'remoteUuid' can't be null";
         }
         if (null === $this->container['customer']) {
             $invalidProperties[] = "'customer' can't be null";
@@ -626,7 +630,7 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
     /**
      * Gets remoteUuid.
      *
-     * @return string
+     * @return null|string
      */
     public function getRemoteUuid()
     {
@@ -636,14 +640,21 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
     /**
      * Sets remoteUuid.
      *
-     * @param string $remoteUuid remoteUuid
+     * @param null|string $remoteUuid remoteUuid
      *
      * @return self
      */
     public function setRemoteUuid($remoteUuid)
     {
         if (is_null($remoteUuid)) {
-            throw new \InvalidArgumentException('non-nullable remoteUuid cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'remoteUuid');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('remoteUuid', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['remoteUuid'] = $remoteUuid;
 
@@ -850,6 +861,40 @@ class RemoteEntityUsageEntity implements ModelInterface, \ArrayAccess, \JsonSeri
             }
         }
         $this->container['traceNext'] = $traceNext;
+
+        return $this;
+    }
+
+    /**
+     * Gets linkedSource.
+     *
+     * @return null|SyncCoreRemoteEntityUsageLinkedSource
+     */
+    public function getLinkedSource()
+    {
+        return $this->container['linkedSource'];
+    }
+
+    /**
+     * Sets linkedSource.
+     *
+     * @param null|SyncCoreRemoteEntityUsageLinkedSource $linkedSource linkedSource
+     *
+     * @return self
+     */
+    public function setLinkedSource($linkedSource)
+    {
+        if (is_null($linkedSource)) {
+            array_push($this->openAPINullablesSetToNull, 'linkedSource');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('linkedSource', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['linkedSource'] = $linkedSource;
 
         return $this;
     }

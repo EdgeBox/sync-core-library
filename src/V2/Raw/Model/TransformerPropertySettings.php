@@ -71,6 +71,7 @@ class TransformerPropertySettings implements ModelInterface, \ArrayAccess, \Json
         'propertySearchFormat' => 'mixed',
         'millisecondTimestamps' => 'bool',
         'assignTypes' => 'mixed',
+        'formattedTextFormat' => 'ContentCloudFormattedTextFormat',
     ];
 
     /**
@@ -94,6 +95,7 @@ class TransformerPropertySettings implements ModelInterface, \ArrayAccess, \Json
         'propertySearchFormat' => null,
         'millisecondTimestamps' => null,
         'assignTypes' => null,
+        'formattedTextFormat' => null,
     ];
 
     /**
@@ -113,6 +115,7 @@ class TransformerPropertySettings implements ModelInterface, \ArrayAccess, \Json
         'propertySearchFormat' => true,
         'millisecondTimestamps' => true,
         'assignTypes' => true,
+        'formattedTextFormat' => true,
     ];
 
     /**
@@ -140,6 +143,7 @@ class TransformerPropertySettings implements ModelInterface, \ArrayAccess, \Json
         'propertySearchFormat' => 'propertySearchFormat',
         'millisecondTimestamps' => 'millisecondTimestamps',
         'assignTypes' => 'assignTypes',
+        'formattedTextFormat' => 'formattedTextFormat',
     ];
 
     /**
@@ -159,6 +163,7 @@ class TransformerPropertySettings implements ModelInterface, \ArrayAccess, \Json
         'propertySearchFormat' => 'setPropertySearchFormat',
         'millisecondTimestamps' => 'setMillisecondTimestamps',
         'assignTypes' => 'setAssignTypes',
+        'formattedTextFormat' => 'setFormattedTextFormat',
     ];
 
     /**
@@ -178,6 +183,7 @@ class TransformerPropertySettings implements ModelInterface, \ArrayAccess, \Json
         'propertySearchFormat' => 'getPropertySearchFormat',
         'millisecondTimestamps' => 'getMillisecondTimestamps',
         'assignTypes' => 'getAssignTypes',
+        'formattedTextFormat' => 'getFormattedTextFormat',
     ];
 
     /**
@@ -206,6 +212,7 @@ class TransformerPropertySettings implements ModelInterface, \ArrayAccess, \Json
         $this->setIfExists('propertySearchFormat', $data ?? [], null);
         $this->setIfExists('millisecondTimestamps', $data ?? [], null);
         $this->setIfExists('assignTypes', $data ?? [], null);
+        $this->setIfExists('formattedTextFormat', $data ?? [], null);
     }
 
     /**
@@ -689,6 +696,40 @@ class TransformerPropertySettings implements ModelInterface, \ArrayAccess, \Json
             }
         }
         $this->container['assignTypes'] = $assignTypes;
+
+        return $this;
+    }
+
+    /**
+     * Gets formattedTextFormat.
+     *
+     * @return null|ContentCloudFormattedTextFormat
+     */
+    public function getFormattedTextFormat()
+    {
+        return $this->container['formattedTextFormat'];
+    }
+
+    /**
+     * Sets formattedTextFormat.
+     *
+     * @param null|ContentCloudFormattedTextFormat $formattedTextFormat formattedTextFormat
+     *
+     * @return self
+     */
+    public function setFormattedTextFormat($formattedTextFormat)
+    {
+        if (is_null($formattedTextFormat)) {
+            array_push($this->openAPINullablesSetToNull, 'formattedTextFormat');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('formattedTextFormat', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['formattedTextFormat'] = $formattedTextFormat;
 
         return $this;
     }

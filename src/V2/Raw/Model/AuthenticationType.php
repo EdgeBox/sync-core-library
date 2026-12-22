@@ -48,6 +48,12 @@ class AuthenticationType
 
     public const BASIC_AUTH = 'basic_auth';
 
+    public const API_KEY_HEADER = 'api-key-header';
+
+    public const BEARER_TOKEN = 'bearer-token';
+
+    public const OAUTH2_CLIENT_CREDENTIALS = 'oauth2-client-credentials';
+
     /**
      * Gets allowable values of the enum.
      *
@@ -58,6 +64,9 @@ class AuthenticationType
         return [
             self::DRUPAL8_SERVICES,
             self::BASIC_AUTH,
+            self::API_KEY_HEADER,
+            self::BEARER_TOKEN,
+            self::OAUTH2_CLIENT_CREDENTIALS,
         ];
     }
 }
